@@ -32,8 +32,8 @@ const fields = [
   .contact-panel-content {
     display: grid;
     gap: 1rem;
-    height: 100%;
-    align-content: center;
+    min-height: 100%; /* grows past the panel height instead of overflowing out of reach */
+    align-content: center; /* still centres when content is shorter than the screen */
   }
   .contact-panel-content__header,
   .contact-panel-content__form {

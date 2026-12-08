@@ -96,7 +96,7 @@ const {
     height: 100dvh;
     box-sizing: border-box;
     overflow: hidden;
-    padding: var(--space-32);
+    padding: 0; /* spacing lives on .slide-in-panel__content so the scroll area runs full height */
     background: transparent;
     transform: translate3d(100%, 0, 0);
     visibility: hidden;
@@ -145,13 +145,21 @@ const {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: var(--space-32);
+    padding-top: calc(var(--space-32) + 44px); /* clears the close button */
   }
 
   @media (max-width: 767px) {
     .slide-in-panel {
       width: 100%;
       max-width: 100%;
+      padding: 0;
+    }
+
+    .slide-in-panel__content {
       padding: 24px;
+      padding-top: calc(24px + 44px);
     }
 
     .slide-in-panel__close {

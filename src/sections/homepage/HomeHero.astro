@@ -1,25 +1,58 @@
 ---
 import Container from "@/components/global/Container.astro";
 import Columns from "@/components/global/Columns.astro";
-import SecondaryBtn from "@/components/buttons/SecondaryBtn.astro";
 import PrimaryBtn from "@/components/buttons/PrimaryBtn.astro";
 
-const videoPath = "/videos/AvoShowReel.webm";
+const videoWebm = "/videos/AvoShowReel.webm";
+const videoMp4 = "/videos/AvoShowReel.mp4";
 ---
 
-<section class="hero-wrapper">
-  <video class="bg-video" loop playsinline>
-    <source src={videoPath} type="video/mp4" />
+<section class="hero-wrapper" data-hero-reel>
+  <!-- Full-hero background reel (muted), revealed while hovering the card -->
+  <video
+    class="bg-video"
+    muted
+    loop
+    playsinline
+    preload="auto"
+    aria-hidden="true"
+  >
+    <source src={videoWebm} type="video/webm" />
+    <source src={videoMp4} type="video/mp4" />
   </video>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
   <div class="content-container">
     <Container>
       <Columns class="interactive-columns" layout="50-50" align="center">
         <div class="interactive-column">
-          <div class="video-card">
-            <video class="card-video" muted loop playsinline>
-              <source src={videoPath} type="video/mp4" />
-            </video>
+          <div class="reel">
+            <span class="reel-label reel-label--left" aria-hidden="true">
+              Play
+            </span>
+
+            <button
+              type="button"
+              class="video-card"
+              aria-label="Play showreel with sound"
+            >
+              <video
+                class="card-video"
+                muted
+                loop
+                playsinline
+                autoplay
+                preload="auto"
+                aria-hidden="true"
+              >
+                <source src={videoWebm} type="video/webm" />
+                <source src={videoMp4} type="video/mp4" />
+              </video>
+            </button>
+
+            <span class="reel-label reel-label--right" aria-hidden="true">
+              Reel
+            </span>
           </div>
         </div>
 
@@ -42,30 +75,76 @@ const videoPath = "/videos/AvoShowReel.webm";
       </Columns>
     </Container>
   </div>
+
+  <!-- Showreel lightbox (with sound) -->
+  <dialog class="reel-modal" aria-label="Showreel">
+    <button type="button" class="reel-modal__close" aria-label="Close showreel">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+    <div class="reel-modal__frame">
+      <video class="reel-modal__video" controls playsinline preload="metadata">
+        <source src={videoWebm} type="video/webm" />
+        <source src={videoMp4} type="video/mp4" />
+      </video>
+    </div>
+  </dialog>
 </section>
 
 <style>
   .hero-wrapper {
-    position: relative;
+    position: relative; /* keeps the full-hero video inside the hero */
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(135deg, #2b6b77, #66839d, #c5a3d6);
+    background-image: url("/images/backgrounds/hero/hero_image2.webp");
+    background-color: #2b6b77; /* shows while the image loads */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: hidden; /* clips the video's hover zoom */
+  }
+
+  /* ---------- Background reel ---------- */
+  .bg-video,
+  .bg-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    z-index: 1;
   }
 
   .bg-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    z-index: 1;
+    transform: scale(1.06);
+    transition:
+      opacity 0.6s ease,
+      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bg-overlay {
+    background: rgba(10, 14, 35, 0.35);
+  }
+
+  .hero-wrapper.is-reel-active .bg-video {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-wrapper.is-reel-active .bg-overlay {
+    opacity: 1;
   }
 
   .content-container {
@@ -75,30 +154,90 @@ const videoPath = "/videos/AvoShowReel.webm";
     padding: 120px 0;
   }
 
+  /* ---------- Card + "Play / Reel" labels ---------- */
+  .interactive-column {
+    display: flex;
+    justify-content: center;
+  }
+
+  .reel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .video-card {
+    display: block;
     width: 427px;
-    height: 240px;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
     border-radius: 12px;
     background: linear-gradient(145deg, #1d2f47, #3fa1a5);
     overflow: hidden;
     cursor: pointer;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-    transition: transform 0.3s ease;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s ease;
   }
 
-  .video-card:hover {
-    transform: scale(1.02);
+  .video-card:focus-visible {
+    outline: 2px solid var(--white, #fff);
+    outline-offset: 4px;
+  }
+
+  .hero-wrapper.is-reel-active .video-card {
+    transform: scale(0.96);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
   }
 
   .card-video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.6s ease;
   }
 
+  .card-video.is-ready {
+    opacity: 1;
+  }
+
+  .reel-label {
+    position: absolute;
+    top: 50%;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    font-weight: var(--font-weight-regular, 400);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--white, #fff);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reel-label--left {
+    right: calc(100% + 28px);
+    transform: translate(40px, -50%);
+  }
+
+  .reel-label--right {
+    left: calc(100% + 28px);
+    transform: translate(-40px, -50%);
+  }
+
+  .hero-wrapper.is-reel-active .reel-label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  /* ---------- Text column ---------- */
   .text-column {
     transition: opacity 0.4s ease;
     display: flex;
@@ -106,7 +245,7 @@ const videoPath = "/videos/AvoShowReel.webm";
     justify-content: center;
   }
 
-  .text-column.fade-out {
+  .hero-wrapper.is-reel-active .text-column {
     opacity: 0;
     pointer-events: none;
   }
@@ -129,37 +268,209 @@ const videoPath = "/videos/AvoShowReel.webm";
     gap: var(--space-16, 16px);
     flex-wrap: wrap;
   }
+
+  /* ---------- Showreel modal ---------- */
+  .reel-modal {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .reel-modal:not([open]) {
+    display: none;
+  }
+
+  .reel-modal.is-visible {
+    opacity: 1;
+  }
+
+  .reel-modal::backdrop {
+    background: rgba(8, 10, 24, 0.92);
+  }
+
+  .reel-modal__frame {
+    width: min(90vw, calc(85vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    transform: scale(0.94);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reel-modal.is-visible .reel-modal__frame {
+    transform: scale(1);
+  }
+
+  .reel-modal__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .reel-modal__close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--white-25, rgba(255, 255, 255, 0.25));
+    border-radius: 50%;
+    background: var(--white-10, rgba(255, 255, 255, 0.1));
+    color: var(--white, #fff);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .reel-modal__close:hover {
+    background: var(--white-25, rgba(255, 255, 255, 0.25));
+  }
+
+  @media (max-width: 900px) {
+    .reel-label {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-video,
+    .video-card,
+    .reel-label,
+    .reel-modal,
+    .reel-modal__frame {
+      transition-duration: 0.01ms;
+    }
+  }
 </style>
 
 <script>
-  function initInteractiveHero() {
-    const videoCard = document.querySelector(".video-card");
-    const bgVideo = document.querySelector(".bg-video") as HTMLVideoElement;
-    const cardVideo = document.querySelector(".card-video") as HTMLVideoElement;
-    const textColumn = document.querySelector(".text-column");
+  function initHeroReel() {
+    const hero = document.querySelector<HTMLElement>("[data-hero-reel]");
+    if (!hero || hero.dataset.reelInit) return;
+    hero.dataset.reelInit = "true";
 
-    if (!videoCard || !bgVideo || !cardVideo || !textColumn) return;
+    const card = hero.querySelector<HTMLButtonElement>(".video-card");
+    const cardVideo = hero.querySelector<HTMLVideoElement>(".card-video");
+    const bgVideo = hero.querySelector<HTMLVideoElement>(".bg-video");
+    const modal = hero.querySelector<HTMLDialogElement>(".reel-modal");
+    const modalVideo =
+      hero.querySelector<HTMLVideoElement>(".reel-modal__video");
+    const closeBtn =
+      hero.querySelector<HTMLButtonElement>(".reel-modal__close");
+    if (!card || !cardVideo || !bgVideo || !modal || !modalVideo || !closeBtn)
+      return;
 
-    videoCard.addEventListener("mouseenter", () => {
-      bgVideo.style.opacity = "1";
-      cardVideo.style.opacity = "1";
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-      textColumn.classList.add("fade-out");
+    // --- Card preview: always playing, muted ---
+    const playMuted = (video: HTMLVideoElement) => {
+      video.muted = true;
+      video.play().catch(() => {});
+    };
 
-      bgVideo.play();
-      cardVideo.play();
+    const showCardVideo = () => cardVideo.classList.add("is-ready");
+    if (cardVideo.readyState >= 2) showCardVideo();
+    else
+      cardVideo.addEventListener("loadeddata", showCardVideo, { once: true });
+
+    if (reducedMotion) cardVideo.pause();
+    else playMuted(cardVideo);
+
+    // --- Hover: expand the reel into the whole hero (still muted) ---
+    const activate = () => {
+      if (modal.open) return;
+      // Keep the full-bleed video in step with the card preview
+      if (Math.abs(bgVideo.currentTime - cardVideo.currentTime) > 0.2) {
+        bgVideo.currentTime = cardVideo.currentTime;
+      }
+      playMuted(bgVideo);
+      hero.classList.add("is-reel-active");
+    };
+
+    const deactivate = () => {
+      hero.classList.remove("is-reel-active");
+      // Pause once the fade-out finishes, unless re-activated meanwhile
+      window.setTimeout(() => {
+        if (!hero.classList.contains("is-reel-active")) bgVideo.pause();
+      }, 600);
+    };
+
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") activate();
+    });
+    card.addEventListener("pointerleave", deactivate);
+    card.addEventListener("focus", () => {
+      if (card.matches(":focus-visible")) activate();
+    });
+    card.addEventListener("blur", deactivate);
+
+    // --- Click: open the showreel with sound ---
+    const openModal = () => {
+      // Start playback first, synchronously inside the click, so browsers
+      // (Safari especially) treat it as user-initiated and allow sound.
+      modalVideo.muted = false;
+      modalVideo.defaultMuted = false;
+      modalVideo.volume = 1;
+      if (modalVideo.readyState > 0) modalVideo.currentTime = 0;
+      modalVideo.play().catch((err) => {
+        // Never fall back to silent playback: if sound is blocked, leave it
+        // paused with controls so one press of play starts it with audio.
+        console.warn("Showreel autoplay with sound was blocked:", err);
+      });
+
+      modal.showModal();
+      requestAnimationFrame(() => modal.classList.add("is-visible"));
+
+      deactivate();
+      cardVideo.pause();
+      bgVideo.pause();
+    };
+
+    const closeModal = () => {
+      if (!modal.open) return;
+      modal.classList.remove("is-visible");
+      modalVideo.pause();
+      window.setTimeout(() => {
+        modal.close();
+      }, 300);
+    };
+
+    modal.addEventListener("close", () => {
+      modal.classList.remove("is-visible");
+      modalVideo.pause();
+      if (!reducedMotion) playMuted(cardVideo);
     });
 
-    videoCard.addEventListener("mouseleave", () => {
-      bgVideo.style.opacity = "0";
-      cardVideo.style.opacity = "0";
+    card.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
 
-      textColumn.classList.remove("fade-out");
+    // Click on the backdrop (outside the video frame) closes
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
 
-      bgVideo.pause();
-      cardVideo.pause();
+    // Esc: animate out instead of the instant native close
+    modal.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeModal();
     });
   }
 
-  document.addEventListener("DOMContentLoaded", initInteractiveHero);
+  initHeroReel();
+  document.addEventListener("astro:page-load", initHeroReel);
 </script>

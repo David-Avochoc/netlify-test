@@ -1,0 +1,668 @@
+---
+import Container from "@/components/global/Container.astro";
+
+interface ScrollListItem {
+  label: string;
+  number: string;
+  iconType?: "vinyl" | "heart" | "target" | "bulb";
+  iconSrc?: string;
+}
+
+interface Props {
+  items?: ScrollListItem[];
+  closingText?: string;
+  backgroundColor?: string;
+  textColor?: string;
+  class?: string;
+}
+
+const {
+  items = [
+    { label: "Playlists", number: "01", iconType: "vinyl" },
+    { label: "Passion Projects", number: "02", iconType: "heart" },
+    { label: "Side Hustles", number: "03", iconType: "target" },
+    { label: "Questionable Puns", number: "04", iconType: "bulb" },
+  ],
+  closingText = "This is where the avo’s get to be more than their job titles.",
+  backgroundColor = "var(--white)",
+  textColor = "var(--navy)",
+  class: customClass = "",
+} = Astro.props;
+---
+
+<div
+  class:list={["AvoVerseScroll__stage", customClass]}
+  data-avoverse-scroll
+  style={`
+    --avoscroll-bg: ${backgroundColor};
+    --avoscroll-text: ${textColor};
+  `}
+>
+  <section class="AvoVerseScroll">
+    <Container class="AvoVerseScroll__container">
+      <div class="AvoVerseScroll__list-viewport" data-avoscroll-list-wrap>
+        <ul class="AvoVerseScroll__list" data-avoscroll-list>
+          {items.map((item, idx) => (
+            <li
+              class="AvoVerseScroll__item"
+              data-avoscroll-item
+              data-index={idx}
+              style={`--item-active: ${idx === 0 ? 1 : 0}; --item-opacity: ${idx === 0 ? 1 : idx === 1 ? 0.32 : 0.1};`}
+            >
+              <span class="AvoVerseScroll__icon" aria-hidden="true">
+                {item.iconSrc ? (
+                  <img src={item.iconSrc} alt="" class="AvoVerseScroll__icon-img" />
+                ) : item.iconType === "vinyl" ? (
+                  <span class="AvoVerseScroll__vinyl">
+                    <span class="AvoVerseScroll__vinyl-core" />
+                  </span>
+                ) : item.iconType === "heart" ? (
+                  <svg viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M14 23.5C14 23.5 2.5 16.2 2.5 8.4C2.5 4.9 5.2 2.2 8.6 2.2C10.8 2.2 12.8 3.3 14 5.1C15.2 3.3 17.2 2.2 19.4 2.2C22.8 2.2 25.5 4.9 25.5 8.4C25.5 16.2 14 23.5 14 23.5Z"
+                      stroke="#E94560"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                ) : item.iconType === "target" ? (
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="14" cy="14" r="10.5" stroke="#F59E0B" stroke-width="2.2" />
+                    <circle cx="14" cy="14" r="6" stroke="#F59E0B" stroke-width="2" />
+                    <circle cx="14" cy="14" r="2" fill="#F59E0B" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M10.5 21H17.5M11.5 24H16.5M14 3.5C9.85786 3.5 6.5 6.85786 6.5 11C6.5 13.7614 7.99235 16.1743 10.2143 17.4754C10.7037 17.7619 11 18.2856 11 18.8527V19H17V18.8527C17 18.2856 17.2963 17.7619 17.7857 17.4754C20.0077 16.1743 21.5 13.7614 21.5 11C21.5 6.85786 18.1421 3.5 14 3.5Z"
+                      stroke="#FACC15"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+              </span>
+
+              <span class="AvoVerseScroll__label">{item.label}</span>
+              <sup class="AvoVerseScroll__num">{item.number}</sup>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {closingText && (
+        <div class="AvoVerseScroll__closing" data-avoscroll-closing>
+          <p class="AvoVerseScroll__closing-text" data-avoscroll-closing-text>
+            {closingText}
+          </p>
+        </div>
+      )}
+    </Container>
+  </section>
+</div>
+
+<style>
+  .AvoVerseScroll__stage {
+    position: relative;
+    width: 100%;
+    height: 240vh;
+    background-color: var(--avoscroll-bg, var(--white));
+    font-family: var(--font-family-primary);
+  }
+
+  section.AvoVerseScroll {
+    position: sticky;
+    top: max(0px, calc(50dvh - 14rem));
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: var(--space-80) 0;
+    box-sizing: border-box;
+    background-color: var(--avoscroll-bg, var(--white));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  :global(.AvoVerseScroll__container) {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .AvoVerseScroll__list-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 75rem;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+
+  .AvoVerseScroll__list {
+    position: relative;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    width: max-content;
+    max-width: 100%;
+    height: 18rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    transform-style: preserve-3d;
+  }
+
+  .AvoVerseScroll__item {
+    --icon-slot: 4.5rem;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-24);
+    color: var(--avoscroll-text, var(--navy));
+    opacity: var(--item-opacity, 0.14);
+    transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: opacity, transform;
+  }
+
+  .AvoVerseScroll__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--icon-slot) * var(--item-active, 0));
+    height: var(--icon-slot);
+    margin-right: calc(var(--space-24) * (var(--item-active, 0) - 1));
+    opacity: var(--item-active, 0);
+    transform:
+      scale(calc(0.55 + 0.45 * var(--item-active, 0)))
+      rotate(calc(-14deg * (1 - var(--item-active, 0))));
+    overflow: visible;
+    flex-shrink: 0;
+    will-change: width, margin-right, opacity, transform;
+  }
+
+  .AvoVerseScroll__icon svg,
+  .AvoVerseScroll__icon-img {
+    width: 3.75rem;
+    height: 3.75rem;
+    display: block;
+    object-fit: contain;
+  }
+
+  .AvoVerseScroll__vinyl {
+    position: relative;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.45rem;
+    background: radial-gradient(circle at 50% 50%, #262626 0%, #111111 70%, #000000 100%);
+    box-shadow: 0 0.375rem 1rem rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-10deg);
+  }
+
+  .AvoVerseScroll__vinyl-core {
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background-color: #E94560;
+    border: 3px solid #111111;
+  }
+
+  .AvoVerseScroll__label {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-72);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .AvoVerseScroll__num {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    color: inherit;
+    align-self: flex-start;
+    margin-top: 0.65rem;
+    opacity: 0.65;
+  }
+
+  .AvoVerseScroll__closing {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    overflow: visible;
+    will-change: opacity;
+  }
+
+  section.AvoVerseScroll p.AvoVerseScroll__closing-text {
+    font-family: var(--font-family-primary);
+    font-size: 22.5rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--grey-600);
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin: 0;
+    transform: scale(0.05);
+    transform-origin: center center;
+    will-change: transform;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .AvoVerseScroll__stage {
+      height: auto;
+      padding: var(--space-80) 0;
+    }
+
+    section.AvoVerseScroll {
+      position: relative;
+      top: auto;
+      height: auto;
+      min-height: auto;
+      padding: 0;
+    }
+
+    .AvoVerseScroll__list-viewport {
+      height: auto;
+      perspective: none;
+    }
+
+    .AvoVerseScroll__list {
+      height: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-16);
+    }
+
+    .AvoVerseScroll__item {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none !important;
+      --item-active: 1 !important;
+      --item-opacity: 1 !important;
+    }
+
+    .AvoVerseScroll__closing {
+      position: relative;
+      opacity: 1;
+      margin-top: var(--space-48);
+    }
+
+    section.AvoVerseScroll p.AvoVerseScroll__closing-text {
+      font-size: var(--font-size-18);
+      width: auto;
+      flex-shrink: 1;
+      transform: none;
+      white-space: normal;
+    }
+  }
+
+  @media screen and (max-width: 800px) {
+    .AvoVerseScroll__stage {
+      height: auto;
+    }
+
+    section.AvoVerseScroll {
+      position: relative;
+      top: auto;
+      height: auto;
+      min-height: 0;
+      padding: var(--space-80) 0;
+    }
+
+    .AvoVerseScroll__list-viewport {
+      perspective: 42rem;
+    }
+
+    .AvoVerseScroll__list {
+      height: 11rem;
+      max-width: calc(100vw - 2rem);
+    }
+
+    .AvoVerseScroll__item {
+      --icon-slot: 1.85rem;
+      gap: var(--space-12);
+      max-width: 100%;
+    }
+
+    .AvoVerseScroll__icon {
+      margin-right: calc(var(--space-12) * (var(--item-active, 0) - 1));
+    }
+
+    .AvoVerseScroll__label {
+      font-size: clamp(1.5rem, 7vw, var(--font-size-28));
+      white-space: nowrap;
+    }
+
+    .AvoVerseScroll__icon svg,
+    .AvoVerseScroll__icon-img,
+    .AvoVerseScroll__vinyl {
+      width: 1.55rem;
+      height: 1.55rem;
+    }
+
+    .AvoVerseScroll__vinyl-core {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-width: 2px;
+    }
+
+    .AvoVerseScroll__num {
+      font-size: var(--font-size-12);
+      margin-top: 0.25rem;
+    }
+
+    section.AvoVerseScroll p.AvoVerseScroll__closing-text {
+      font-size: 20rem;
+      width: 1680vw;
+      max-width: none;
+      flex-shrink: 0;
+      white-space: normal;
+      line-height: 1.3;
+    }
+  }
+</style>
+
+<script>
+  declare global {
+    interface Window {
+      __avoVerseScrollCleanup?: () => void;
+    }
+  }
+
+  function initAvoVerseScroll() {
+    const stages = document.querySelectorAll<HTMLElement>("[data-avoverse-scroll]");
+    if (!stages.length) return;
+
+    if (window.__avoVerseScrollCleanup) {
+      window.__avoVerseScrollCleanup();
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let userHasInteracted = false;
+    let iosHapticInput: HTMLInputElement | null = null;
+    let iosHapticLabel: HTMLLabelElement | null = null;
+
+    const markInteracted = () => {
+      userHasInteracted = true;
+    };
+
+    const ensureIosHapticSwitch = () => {
+      if (iosHapticLabel) return iosHapticLabel;
+      const wrap = document.createElement("div");
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.style.cssText =
+        "position:fixed;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden;z-index:-1;";
+
+      const id = `avo-haptic-${Math.random().toString(36).slice(2, 9)}`;
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.id = id;
+      input.setAttribute("switch", "");
+
+      const label = document.createElement("label");
+      label.htmlFor = id;
+
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+      document.body.appendChild(wrap);
+
+      iosHapticInput = input;
+      iosHapticLabel = label;
+      return label;
+    };
+
+    const triggerHaptic = (durationMs = 10) => {
+      if (!userHasInteracted) return;
+
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(durationMs);
+        return;
+      }
+
+      try {
+        const label = ensureIosHapticSwitch();
+        label.click();
+      } catch {}
+    };
+
+    const stageStates = Array.from(stages).map((stage) => ({
+      stage,
+      listWrap: stage.querySelector<HTMLElement>("[data-avoscroll-list-wrap]"),
+      list: stage.querySelector<HTMLElement>("[data-avoscroll-list]"),
+      items: Array.from(stage.querySelectorAll<HTMLElement>("[data-avoscroll-item]")),
+      closing: stage.querySelector<HTMLElement>("[data-avoscroll-closing]"),
+      closingText: stage.querySelector<HTMLElement>("[data-avoscroll-closing-text]"),
+      targetProgress: 0,
+      smoothProgress: 0,
+      lastHapticStep: -1,
+      closingHapticFired: false,
+    }));
+
+    const syncCylinderWidth = () => {
+      const maxAllowed = Math.max(240, window.innerWidth - 32);
+      stageStates.forEach(({ list, items }) => {
+        if (!list || !items.length) return;
+        let maxW = 0;
+        items.forEach((item) => {
+          const prevActive = item.style.getPropertyValue("--item-active");
+          item.style.setProperty("--item-active", "1");
+          maxW = Math.max(maxW, item.scrollWidth);
+          item.style.setProperty("--item-active", prevActive);
+        });
+        list.style.width = `${Math.min(maxAllowed, Math.ceil(maxW))}px`;
+      });
+    };
+
+    let rafId: number | null = null;
+
+    const measureTargets = () => {
+      const vh = window.innerHeight || 1;
+      stageStates.forEach((state) => {
+        const rect = state.stage.getBoundingClientRect();
+        const stickyEl = state.stage.querySelector<HTMLElement>("section.AvoVerseScroll");
+        const stickyTop = stickyEl
+          ? parseFloat(getComputedStyle(stickyEl).top) || 0
+          : 0;
+        const stickyHeight = stickyEl ? stickyEl.offsetHeight : vh;
+        const scrollable = rect.height - stickyHeight - stickyTop;
+
+        if (scrollable <= 10) {
+          // Non-sticky mobile mode: drive progress smoothly as the section crosses the viewport
+          const startY = vh * 0.85;
+          const endY = vh * 0.15;
+          const center = rect.top + rect.height / 2;
+          state.targetProgress = Math.min(1, Math.max(0, (startY - center) / (startY - endY)));
+        } else {
+          const travelled = stickyTop - rect.top;
+          state.targetProgress = Math.min(1, Math.max(0, travelled / scrollable));
+        }
+      });
+    };
+
+    const renderState = (
+      state: (typeof stageStates)[number],
+      progress: number,
+      allowHaptics = true
+    ) => {
+      const { listWrap, items, closing, closingText } = state;
+      if (!listWrap || !items.length) return;
+
+      const listPhaseEnd = 0.56;
+      const listProgress = Math.min(1, progress / listPhaseEnd);
+      const count = items.length;
+      const exactIndex = listProgress * (count - 1);
+      const activeStep = Math.round(exactIndex);
+
+      if (progress > 0.01 && progress < listPhaseEnd) {
+        if (state.lastHapticStep !== -1 && state.lastHapticStep !== activeStep && allowHaptics) {
+          triggerHaptic(10);
+        }
+        state.lastHapticStep = activeStep;
+      } else if (progress <= 0.01) {
+        state.lastHapticStep = 0;
+      }
+
+      if (progress >= 0.66 && !state.closingHapticFired) {
+        state.closingHapticFired = true;
+        if (allowHaptics) triggerHaptic(16);
+      } else if (progress < 0.6) {
+        state.closingHapticFired = false;
+      }
+
+      const isMobile = window.innerWidth <= 800;
+      const rootFontPx =
+        parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const radiusPx = (isMobile ? 5.2 : 12.5) * rootFontPx;
+      const stepDeg = isMobile ? 33 : 32;
+
+      items.forEach((item, idx) => {
+        const rel = idx - exactIndex;
+        const dist = Math.abs(rel);
+        const angleDeg = -rel * stepDeg;
+        const clampedDeg = Math.max(-88, Math.min(88, angleDeg));
+        const angleRad = (clampedDeg * Math.PI) / 180;
+
+        const y = -Math.sin(angleRad) * radiusPx;
+        const z = (Math.cos(angleRad) - 1) * radiusPx;
+
+        const activeT = Math.max(0, 1 - dist * 1.35);
+        const easedActive = activeT * activeT * (3 - 2 * activeT);
+
+        let opacity = 0;
+        if (dist < 1) {
+          const t = 1 - dist;
+          opacity = 0.32 + (1 - 0.32) * (t * t * (3 - 2 * t));
+        } else if (dist < 2.15) {
+          const t = (2.15 - dist) / 1.15;
+          opacity = 0.32 * (t * t);
+        }
+
+        item.style.setProperty("--item-active", easedActive.toFixed(4));
+        item.style.setProperty("--item-opacity", opacity.toFixed(4));
+        item.style.transform = `translate3d(0, calc(-50% + ${y.toFixed(2)}px), ${z.toFixed(2)}px) rotateX(${clampedDeg.toFixed(2)}deg)`;
+      });
+
+      const exitT = Math.min(1, Math.max(0, (progress - 0.56) / 0.1));
+      const exitEased = exitT * exitT * (3 - 2 * exitT);
+      listWrap.style.transform = `translate3d(0, ${(-exitEased * (isMobile ? 60 : 85)).toFixed(2)}px, 0)`;
+      listWrap.style.opacity = (1 - exitEased).toFixed(4);
+
+      if (closing && closingText) {
+        const baseScale = 0.05;
+        const maxScale = isMobile ? 3.2 : 4.2;
+
+        if (progress < 0.64) {
+          closing.style.opacity = "0";
+          closingText.style.transform = `scale(${baseScale})`;
+        } else if (progress < 0.74) {
+          const inT = (progress - 0.64) / 0.1;
+          const inEased = inT * inT * (3 - 2 * inT);
+          closing.style.opacity = inEased.toFixed(4);
+          closingText.style.transform = `scale(${baseScale})`;
+        } else {
+          const zoomT = Math.min(1, (progress - 0.74) / 0.26);
+          const ratio = maxScale / baseScale;
+          const scale = baseScale * Math.pow(ratio, Math.pow(zoomT, 1.35));
+          const opacity = zoomT < 0.88 ? 1 : Math.max(0, 1 - (zoomT - 0.88) / 0.12);
+
+          closing.style.opacity = opacity.toFixed(4);
+          closingText.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(5)})`;
+        }
+      }
+    };
+
+    const tick = () => {
+      let needsNextFrame = false;
+
+      stageStates.forEach((state) => {
+        const diff = state.targetProgress - state.smoothProgress;
+        if (Math.abs(diff) > 0.0002) {
+          state.smoothProgress += diff * 0.12;
+          needsNextFrame = true;
+        } else {
+          state.smoothProgress = state.targetProgress;
+        }
+        renderState(state, state.smoothProgress, true);
+      });
+
+      if (needsNextFrame) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const onScroll = () => {
+      measureTargets();
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onResize = () => {
+      syncCylinderWidth();
+      onScroll();
+    };
+
+    syncCylinderWidth();
+    measureTargets();
+    stageStates.forEach((s) => {
+      s.smoothProgress = s.targetProgress;
+      renderState(s, s.smoothProgress, false);
+    });
+
+    window.addEventListener("pointerdown", markInteracted, { passive: true });
+    window.addEventListener("touchstart", markInteracted, { passive: true });
+    window.addEventListener("keydown", markInteracted, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+
+    window.__avoVerseScrollCleanup = () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("pointerdown", markInteracted);
+      window.removeEventListener("touchstart", markInteracted);
+      window.removeEventListener("keydown", markInteracted);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      if (iosHapticInput?.parentElement) {
+        iosHapticInput.parentElement.remove();
+      }
+    };
+  }
+
+  initAvoVerseScroll();
+  document.addEventListener("astro:after-swap", initAvoVerseScroll);
+</script>

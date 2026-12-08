@@ -1,0 +1,78 @@
+---
+import Container from "@/components/global/Container.astro";
+import SectionTitle from "@/components/ui/SectionTitle.astro";
+---
+
+<section class="AvoVerseBanner-section">
+  <Container class="AvoVerseBanner-container">
+    <div class="AvoVerseBannerContent">
+      <h4 class="eyebrow-txt">The Avo-Verse</h4>
+      <SectionTitle
+        title="Welcome to the AvoVerse."
+        fontSize="var(--font-size-36)"
+        fontWeight="var(font-weight-normal)"
+        lineHeight="1.2"
+        color="var(--white)"
+        textTransform="normal"
+        class="AvoVerseBanner__title"
+      />
+      <h5>Every universe needs its people. This is ours.</h5>
+      <p>
+        Not a category. More a vibe. Playlists, passion projects, and the choc
+        behind the avo's.
+      </p>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .AvoVerseBanner-section {
+    background-image: url("/images/backgrounds/section/AvoVerseBanner.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-24);
+    align-self: stretch;
+    padding-block: var(--space-48);
+    min-height: 30.687rem;
+  }
+
+  .AvoVerseBannerContent .eyebrow-txt {
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-semibold);
+    line-height: 2;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    text-align: center;
+    background: var(--gradient-purple-lime);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--space-12);
+  }
+  :global(.section-title.AvoVerseBanner__title) {
+    text-align: center;
+    letter-spacing: -0.045rem;
+    margin-bottom: var(--space-12);
+  }
+  .AvoVerseBannerContent h5 {
+    font-size: var(--font-size-20);
+    font-weight: var(--font-weight-normal);
+    color: var(--grey-400);
+    text-align: center;
+    margin-bottom: var(--space-24);
+  }
+  .AvoVerseBannerContent p {
+    font-size: var(--font-size-16);
+    line-height: 1.5;
+    color: var(--white);
+    text-align: center;
+    max-width: 23rem;
+    margin: auto;
+  }
+</style>

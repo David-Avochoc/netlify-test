@@ -1,0 +1,776 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+
+export interface ShowcaseCard {
+  image: string;
+  poster?: string;
+  imageAlt?: string;
+  isGif?: boolean;
+  href?: string;
+  authorName: string;
+  authorRole: string;
+  authorAvatar?: string;
+}
+
+interface Props {
+  leftCard?: ShowcaseCard;
+  middleTopCard?: ShowcaseCard;
+  middleBottomCard?: ShowcaseCard;
+  rightCard?: ShowcaseCard;
+  backgroundColor?: string;
+  class?: string;
+}
+
+const {
+  leftCard = {
+    image: "/images/backgrounds/cards/Zinzi.webp",
+    imageAlt: "Apple of My Eye motion project",
+    isGif: true,
+    href: "#",
+    authorName: "Zinzi May",
+    authorRole: "Designer/Art Director",
+    authorAvatar: "/images/avatars/zinzi-may.png",
+  },
+  middleTopCard = {
+    image: "/images/insights/botanical-illustration.webp",
+    imageAlt: "Botanical illustration artwork",
+    isGif: false,
+    href: "#",
+    authorName: "Zinzi May",
+    authorRole: "Designer/Art Director",
+    authorAvatar: "/images/avatars/zinzi-may.png",
+  },
+  middleBottomCard = {
+    image: "/images/insights/avid-gamer-project.webp",
+    imageAlt: "Game prototype showcase",
+    isGif: false,
+    href: "#",
+    authorName: "Travis van Antwerp",
+    authorRole: "Engineer/Avid Gamer",
+    authorAvatar: "/images/avatars/travis-van-antwerp.png",
+  },
+  rightCard = {
+    image: "/images/insights/audio-waveform.gif",
+    imageAlt: "Interactive audio visualizer project",
+    isGif: true,
+    href: "#",
+    authorName: "Travis van Antwerp",
+    authorRole: "Engineer/Artist",
+    authorAvatar: "/images/avatars/travis-van-antwerp.png",
+  },
+  backgroundColor = "var(--white)",
+  class: customClass = "",
+} = Astro.props;
+
+const isGifCard = (card: ShowcaseCard) =>
+  Boolean(card.isGif || card.image?.toLowerCase().endsWith(".gif"));
+
+const getInitials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+const renderCards = {
+  left: { ...leftCard, gif: isGifCard(leftCard) },
+  midTop: { ...middleTopCard, gif: isGifCard(middleTopCard) },
+  midBottom: { ...middleBottomCard, gif: isGifCard(middleBottomCard) },
+  right: { ...rightCard, gif: isGifCard(rightCard) },
+};
+---
+
+<section
+  class:list={["AvoShowcase", customClass]}
+  style={`--avoshowcase-bg: ${backgroundColor};`}
+  data-avo-showcase
+>
+  <Container class="AvoShowcase__container">
+    <Columns
+      layout="33-33-33"
+      gap="var(--space-24)"
+      align="start"
+      mobileStack={true}
+      class="AvoShowcase__grid"
+    >
+      <article
+        class="AvoShowcase__item"
+        data-gif-card={renderCards.left.gif ? "true" : undefined}
+      >
+        <a
+          href={renderCards.left.href || "#"}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="AvoShowcase__media AvoShowcase__media--left"
+        >
+          <img
+            src={renderCards.left.poster || renderCards.left.image}
+            data-gif-src={
+              renderCards.left.gif ? renderCards.left.image : undefined
+            }
+            data-poster-src={renderCards.left.poster || undefined}
+            alt={renderCards.left.imageAlt || renderCards.left.authorName}
+            class="AvoShowcase__img"
+            loading="lazy"
+          />
+          <span class="AvoShowcase__badge" aria-hidden="true">
+            <svg
+              width="1rem"
+              height="1rem"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+
+        <div class="AvoShowcase__footer">
+          <div class="AvoShowcase__author">
+            <div class="AvoShowcase__avatar">
+              {renderCards.left.authorAvatar ? (
+                <img
+                  src={renderCards.left.authorAvatar}
+                  alt={renderCards.left.authorName}
+                  class="AvoShowcase__avatar-img"
+                  loading="lazy"
+                />
+              ) : (
+                <span class="AvoShowcase__avatar-fallback">
+                  {getInitials(renderCards.left.authorName)}
+                </span>
+              )}
+            </div>
+            <div class="AvoShowcase__meta">
+              <span class="AvoShowcase__name">
+                {renderCards.left.authorName}
+              </span>
+              <span class="AvoShowcase__role">
+                {renderCards.left.authorRole}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="AvoShowcase__like"
+            aria-label={`Like project by ${renderCards.left.authorName}`}
+            aria-pressed="false"
+            data-like-btn
+          >
+            <svg
+              width="1rem"
+              height="1rem"
+              viewBox="0 0 18 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9 14.6C9 14.6 1.5 10.1 1.5 5.1C1.5 2.85 3.25 1.1 5.4 1.1C6.8 1.1 8.1 1.85 9 3C9.9 1.85 11.2 1.1 12.6 1.1C14.75 1.1 16.5 2.85 16.5 5.1C16.5 10.1 9 14.6 9 14.6Z"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <div class="AvoShowcase__stack">
+        <article
+          class="AvoShowcase__item"
+          data-gif-card={renderCards.midTop.gif ? "true" : undefined}
+        >
+          <a
+            href={renderCards.midTop.href || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="AvoShowcase__media AvoShowcase__media--mid-top"
+          >
+            <img
+              src={renderCards.midTop.poster || renderCards.midTop.image}
+              data-gif-src={
+                renderCards.midTop.gif ? renderCards.midTop.image : undefined
+              }
+              data-poster-src={renderCards.midTop.poster || undefined}
+              alt={renderCards.midTop.imageAlt || renderCards.midTop.authorName}
+              class="AvoShowcase__img"
+              loading="lazy"
+            />
+            <span class="AvoShowcase__badge" aria-hidden="true">
+              <svg
+                width="1rem"
+                height="1rem"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <div class="AvoShowcase__footer">
+            <div class="AvoShowcase__author">
+              <div class="AvoShowcase__avatar">
+                {renderCards.midTop.authorAvatar ? (
+                  <img
+                    src={renderCards.midTop.authorAvatar}
+                    alt={renderCards.midTop.authorName}
+                    class="AvoShowcase__avatar-img"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="AvoShowcase__avatar-fallback">
+                    {getInitials(renderCards.midTop.authorName)}
+                  </span>
+                )}
+              </div>
+              <div class="AvoShowcase__meta">
+                <span class="AvoShowcase__name">
+                  {renderCards.midTop.authorName}
+                </span>
+                <span class="AvoShowcase__role">
+                  {renderCards.midTop.authorRole}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="AvoShowcase__like"
+              aria-label={`Like project by ${renderCards.midTop.authorName}`}
+              aria-pressed="false"
+              data-like-btn
+            >
+              <svg
+                width="1rem"
+                height="1rem"
+                viewBox="0 0 18 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 14.6C9 14.6 1.5 10.1 1.5 5.1C1.5 2.85 3.25 1.1 5.4 1.1C6.8 1.1 8.1 1.85 9 3C9.9 1.85 11.2 1.1 12.6 1.1C14.75 1.1 16.5 2.85 16.5 5.1C16.5 10.1 9 14.6 9 14.6Z"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="AvoShowcase__item"
+          data-gif-card={renderCards.midBottom.gif ? "true" : undefined}
+        >
+          <a
+            href={renderCards.midBottom.href || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="AvoShowcase__media AvoShowcase__media--mid-bottom"
+          >
+            <img
+              src={renderCards.midBottom.poster || renderCards.midBottom.image}
+              data-gif-src={
+                renderCards.midBottom.gif
+                  ? renderCards.midBottom.image
+                  : undefined
+              }
+              data-poster-src={renderCards.midBottom.poster || undefined}
+              alt={
+                renderCards.midBottom.imageAlt ||
+                renderCards.midBottom.authorName
+              }
+              class="AvoShowcase__img"
+              loading="lazy"
+            />
+            <span class="AvoShowcase__badge" aria-hidden="true">
+              <svg
+                width="1rem"
+                height="1rem"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <div class="AvoShowcase__footer">
+            <div class="AvoShowcase__author">
+              <div class="AvoShowcase__avatar">
+                {renderCards.midBottom.authorAvatar ? (
+                  <img
+                    src={renderCards.midBottom.authorAvatar}
+                    alt={renderCards.midBottom.authorName}
+                    class="AvoShowcase__avatar-img"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="AvoShowcase__avatar-fallback">
+                    {getInitials(renderCards.midBottom.authorName)}
+                  </span>
+                )}
+              </div>
+              <div class="AvoShowcase__meta">
+                <span class="AvoShowcase__name">
+                  {renderCards.midBottom.authorName}
+                </span>
+                <span class="AvoShowcase__role">
+                  {renderCards.midBottom.authorRole}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="AvoShowcase__like"
+              aria-label={`Like project by ${renderCards.midBottom.authorName}`}
+              aria-pressed="false"
+              data-like-btn
+            >
+              <svg
+                width="1rem"
+                height="1rem"
+                viewBox="0 0 18 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 14.6C9 14.6 1.5 10.1 1.5 5.1C1.5 2.85 3.25 1.1 5.4 1.1C6.8 1.1 8.1 1.85 9 3C9.9 1.85 11.2 1.1 12.6 1.1C14.75 1.1 16.5 2.85 16.5 5.1C16.5 10.1 9 14.6 9 14.6Z"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <article
+        class="AvoShowcase__item"
+        data-gif-card={renderCards.right.gif ? "true" : undefined}
+      >
+        <a
+          href={renderCards.right.href || "#"}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="AvoShowcase__media AvoShowcase__media--right"
+        >
+          <img
+            src={renderCards.right.poster || renderCards.right.image}
+            data-gif-src={
+              renderCards.right.gif ? renderCards.right.image : undefined
+            }
+            data-poster-src={renderCards.right.poster || undefined}
+            alt={renderCards.right.imageAlt || renderCards.right.authorName}
+            class="AvoShowcase__img"
+            loading="lazy"
+          />
+          <span class="AvoShowcase__badge" aria-hidden="true">
+            <svg
+              width="1rem"
+              height="1rem"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+
+        <div class="AvoShowcase__footer">
+          <div class="AvoShowcase__author">
+            <div class="AvoShowcase__avatar">
+              {renderCards.right.authorAvatar ? (
+                <img
+                  src={renderCards.right.authorAvatar}
+                  alt={renderCards.right.authorName}
+                  class="AvoShowcase__avatar-img"
+                  loading="lazy"
+                />
+              ) : (
+                <span class="AvoShowcase__avatar-fallback">
+                  {getInitials(renderCards.right.authorName)}
+                </span>
+              )}
+            </div>
+            <div class="AvoShowcase__meta">
+              <span class="AvoShowcase__name">
+                {renderCards.right.authorName}
+              </span>
+              <span class="AvoShowcase__role">
+                {renderCards.right.authorRole}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="AvoShowcase__like"
+            aria-label={`Like project by ${renderCards.right.authorName}`}
+            aria-pressed="false"
+            data-like-btn
+          >
+            <svg
+              width="1rem"
+              height="1rem"
+              viewBox="0 0 18 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9 14.6C9 14.6 1.5 10.1 1.5 5.1C1.5 2.85 3.25 1.1 5.4 1.1C6.8 1.1 8.1 1.85 9 3C9.9 1.85 11.2 1.1 12.6 1.1C14.75 1.1 16.5 2.85 16.5 5.1C16.5 10.1 9 14.6 9 14.6Z"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </article>
+    </Columns>
+  </Container>
+</section>
+
+<style>
+  section.AvoShowcase {
+    width: 100%;
+    background-color: var(--avoshowcase-bg, var(--white));
+    padding: var(--space-80) 0 var(--space-80);
+    font-family: var(--font-family-primary);
+  }
+
+  .AvoShowcase__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    width: 100%;
+  }
+
+  .AvoShowcase__item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .AvoShowcase__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    background-color: var(--grey-100);
+    text-decoration: none;
+  }
+
+  .AvoShowcase__media--left {
+    height: 29.5rem;
+  }
+
+  .AvoShowcase__media--mid-top {
+    height: 17.5rem;
+  }
+
+  .AvoShowcase__media--mid-bottom {
+    height: 13.5rem;
+  }
+
+  .AvoShowcase__media--right {
+    height: 32.5rem;
+  }
+
+  .AvoShowcase__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-duration-standard)
+      var(--transition-easing);
+  }
+
+  .AvoShowcase__media:hover .AvoShowcase__img {
+    transform: scale(1.015);
+  }
+
+  .AvoShowcase__badge {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.125rem;
+    background-color: var(--lime);
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: transform var(--transition-duration-fast)
+      var(--transition-easing);
+  }
+
+  .AvoShowcase__media:hover .AvoShowcase__badge svg {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .AvoShowcase__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding-top: var(--space-12);
+  }
+
+  .AvoShowcase__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    min-width: 0;
+  }
+
+  .AvoShowcase__avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--blue);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .AvoShowcase__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .AvoShowcase__avatar-fallback {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-semibold);
+    color: var(--white);
+  }
+
+  .AvoShowcase__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .AvoShowcase__name {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .AvoShowcase__role {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.3;
+    color: var(--grey-400);
+  }
+
+  .AvoShowcase__like {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: var(--space-8);
+    margin-right: calc(var(--space-8) * -1);
+    color: var(--navy);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+      color var(--transition-duration-fast) var(--transition-easing),
+      transform var(--transition-duration-fast) var(--transition-easing);
+  }
+
+  .AvoShowcase__like:hover {
+    transform: scale(1.1);
+  }
+
+  .AvoShowcase__like.is-liked {
+    color: #e94560;
+  }
+
+  .AvoShowcase__like.is-liked svg path {
+    fill: currentColor;
+  }
+
+  @media screen and (max-width: 800px) {
+    section.AvoShowcase {
+      padding: var(--space-48) 0 var(--space-64);
+    }
+
+    .AvoShowcase__media--left,
+    .AvoShowcase__media--right {
+      height: 24rem;
+    }
+
+    .AvoShowcase__media--mid-top,
+    .AvoShowcase__media--mid-bottom {
+      height: 15.5rem;
+    }
+  }
+</style>
+
+<script>
+  function initAvoShowcase() {
+    const sections = document.querySelectorAll<HTMLElement>(
+      "[data-avo-showcase]",
+    );
+
+    sections.forEach((section) => {
+      if (section.dataset.sectionGifBound === "true") return;
+      section.dataset.sectionGifBound = "true";
+
+      let isSectionActive = section.matches(":hover");
+
+      const gifControllers: Array<{
+        play: () => void;
+        pause: () => void;
+      }> = [];
+
+      const gifImgs = section.querySelectorAll<HTMLImageElement>(
+        "[data-gif-card='true'] img[data-gif-src]",
+      );
+
+      gifImgs.forEach((img) => {
+        const gifSrc = img.dataset.gifSrc;
+        if (!gifSrc) return;
+
+        let staticSrc = img.dataset.posterSrc || "";
+
+        const freezeFirstFrame = () => {
+          if (staticSrc) {
+            if (!isSectionActive) img.src = staticSrc;
+            return;
+          }
+
+          if (!img.naturalWidth || !img.naturalHeight) return;
+
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+
+            ctx.drawImage(img, 0, 0);
+            staticSrc = canvas.toDataURL("image/png");
+            if (!isSectionActive) {
+              img.src = staticSrc;
+            }
+          } catch {
+            // Cross-origin GIF fallback if hosted externally without CORS
+          }
+        };
+
+        if (staticSrc) {
+          const preload = new Image();
+          preload.src = gifSrc;
+          if (isSectionActive) img.src = gifSrc;
+        } else if (img.complete && img.naturalWidth > 0) {
+          freezeFirstFrame();
+        } else {
+          img.addEventListener("load", freezeFirstFrame, { once: true });
+        }
+
+        gifControllers.push({
+          play: () => {
+            if (img.getAttribute("src") !== gifSrc) {
+              img.src = gifSrc;
+            }
+          },
+          pause: () => {
+            if (staticSrc && img.getAttribute("src") !== staticSrc) {
+              img.src = staticSrc;
+            }
+          },
+        });
+      });
+
+      const playSectionGifs = () => {
+        isSectionActive = true;
+        gifControllers.forEach((ctrl) => ctrl.play());
+      };
+
+      const pauseSectionGifs = () => {
+        isSectionActive = false;
+        gifControllers.forEach((ctrl) => ctrl.pause());
+      };
+
+      section.addEventListener("mouseenter", playSectionGifs);
+      section.addEventListener("mouseleave", pauseSectionGifs);
+      section.addEventListener("focusin", playSectionGifs);
+      section.addEventListener("focusout", (e: FocusEvent) => {
+        if (!section.contains(e.relatedTarget as Node | null)) {
+          pauseSectionGifs();
+        }
+      });
+    });
+
+    const likeButtons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-avo-showcase] [data-like-btn]",
+    );
+
+    likeButtons.forEach((btn) => {
+      if (btn.dataset.likeBound === "true") return;
+      btn.dataset.likeBound = "true";
+
+      btn.addEventListener("click", () => {
+        const liked = btn.classList.toggle("is-liked");
+        btn.setAttribute("aria-pressed", String(liked));
+      });
+    });
+  }
+
+  initAvoShowcase();
+  document.addEventListener("astro:after-swap", initAvoShowcase);
+</script>

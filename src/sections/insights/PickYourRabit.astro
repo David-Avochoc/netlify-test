@@ -1,0 +1,445 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+import PrimaryBtn from "@/components/buttons/PrimaryBtn.astro";
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+
+  card1Title?: string;
+  card1Description?: string;
+  card1CtaLabel?: string;
+  card1Href?: string;
+  card1BgImage?: string;
+
+  card2Title?: string;
+  card2Description?: string;
+  card2CtaLabel?: string;
+  card2Href?: string;
+  card2BgImage?: string;
+  card2Image?: string;
+  card2ImageAlt?: string;
+
+  card3Title?: string;
+  card3Description?: string;
+  card3CtaLabel?: string;
+  card3Href?: string;
+  card3BgImage?: string;
+  card3Image?: string;
+  card3ImageAlt?: string;
+
+  backgroundColor?: string;
+  class?: string;
+}
+
+const {
+  heading = "Pick your rabbit hole.",
+  subheading = "Different ways into the same thing: better technology, better decisions, and fewer expensive surprises.",
+
+  card1Title = "The AvoVerse",
+  card1Description = "Not a category. More a vibe. Playlists, passion projects, and the choc behind the avo's.",
+  card1CtaLabel = "STEP INTO THE AVOVERSE",
+  card1Href = "#",
+  card1BgImage = "public/images/backgrounds/cards/PickYourCard1.webp",
+
+  card2Title = "Articles & Perspectives",
+  card2Description = "What we think, what we're building, our strong opinions on the tech industry, and the odd side prototype that got out of hand.",
+  card2CtaLabel = "EXPLORE ARTICLES",
+  card2Href = "#",
+  card2BgImage,
+  card2Image = "/images/backgrounds/cards/WrittenByCards2.webp",
+  card2ImageAlt = "Articles & Perspectives author badges",
+
+  card3Title = "News & Updates",
+  card3Description = "Things happening in technology that caught our attention. Some involve us. The rest gave us opinions.",
+  card3CtaLabel = "SEE WHAT'S HAPPENING",
+  card3Href = "#",
+  card3BgImage,
+  card3Image = "/images/backgrounds/cards/WrittenByCards.webp",
+  card3ImageAlt = "The AvoChoc Perspective social post preview",
+
+  backgroundColor = "var(--grey-200)",
+  class: customClass = "",
+} = Astro.props;
+---
+
+<section
+  class:list={["RabbitHole", customClass]}
+  style={`--rabbithole-bg: ${backgroundColor};`}
+>
+  <Container class="RabbitHole__container">
+    <header class="RabbitHole__header">
+      {heading && <h2 class="RabbitHole__heading">{heading}</h2>}
+      {subheading && <p class="RabbitHole__subheading">{subheading}</p>}
+    </header>
+
+    <Columns
+      layout="60-40"
+      gap="var(--space-24)"
+      align="stretch"
+      mobileStack={true}
+      class="RabbitHole__columns"
+    >
+      <div class="RabbitHole__left">
+        <article class="RabbitHole__card RabbitHole__card--avoverse">
+          {card1BgImage && (
+            <img
+              src={card1BgImage}
+              alt=""
+              class="RabbitHole__bg-img"
+              aria-hidden="true"
+              loading="lazy"
+            />
+          )}
+
+          <div class="RabbitHole__card-top">
+            <div class="RabbitHole__btn-wrap">
+              <PrimaryBtn
+                href={card1Href}
+                text={card1CtaLabel}
+                background="var()"
+                textColor="var(--white)"
+              />
+            </div>
+          </div>
+
+          <div class="RabbitHole__card-bottom">
+            <h3 class="RabbitHole__card-title">{card1Title}</h3>
+            <p class="RabbitHole__card-desc">{card1Description}</p>
+          </div>
+        </article>
+
+        <article class="RabbitHole__card RabbitHole__card--articles">
+          {card2BgImage && (
+            <img
+              src={card2BgImage}
+              alt=""
+              class="RabbitHole__bg-img"
+              aria-hidden="true"
+              loading="lazy"
+            />
+          )}
+
+          <div class="RabbitHole__card-top RabbitHole__card-top--split">
+            {card2Image ? (
+              <div class="RabbitHole__articles-visual">
+                <img
+                  src={card2Image}
+                  alt={card2ImageAlt}
+                  class="RabbitHole__articles-img"
+                  loading="lazy"
+                />
+              </div>
+            ) : (
+              <div />
+            )}
+
+            <div class="RabbitHole__btn-wrap">
+              <PrimaryBtn
+                href={card2Href}
+                text={card2CtaLabel}
+                background="var()"
+                textColor="var(--white)"
+              />
+            </div>
+          </div>
+
+          <div class="RabbitHole__card-bottom">
+            <h3 class="RabbitHole__card-title">{card2Title}</h3>
+            <p class="RabbitHole__card-desc">{card2Description}</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="RabbitHole__right">
+        <article class="RabbitHole__card RabbitHole__card--news">
+          {card3BgImage && (
+            <img
+              src={card3BgImage}
+              alt=""
+              class="RabbitHole__bg-img"
+              aria-hidden="true"
+              loading="lazy"
+            />
+          )}
+
+          <div class="RabbitHole__card-top">
+            <div class="RabbitHole__btn-wrap">
+              <PrimaryBtn
+                href={card3Href}
+                text={card3CtaLabel}
+                background="var(--white)"
+                textColor="var(--navy)"
+              />
+            </div>
+          </div>
+
+          <div class="RabbitHole__news-center">
+            {card3Image && (
+              <img
+                src={card3Image}
+                alt={card3ImageAlt}
+                class="RabbitHole__news-img"
+                loading="lazy"
+              />
+            )}
+          </div>
+
+          <div class="RabbitHole__card-bottom">
+            <h3 class="RabbitHole__card-title">{card3Title}</h3>
+            <p class="RabbitHole__card-desc">{card3Description}</p>
+          </div>
+        </article>
+      </div>
+    </Columns>
+  </Container>
+</section>
+
+<style>
+  section.RabbitHole {
+    width: 100%;
+    background-color: var(--rabbithole-bg, var(--white));
+    padding: var(--space-80) 0 var(--space-80);
+    font-family: var(--font-family-primary);
+  }
+
+  .RabbitHole__header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-48);
+  }
+
+  section.RabbitHole h2.RabbitHole__heading {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-36);
+    font-weight: var(--font-weight-regular);
+    padding-bottom: var(--space-24);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  section.RabbitHole p.RabbitHole__subheading {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-18);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.45;
+    color: var(--grey-600);
+    max-width: 34rem;
+    margin: 0;
+  }
+
+  .RabbitHole__left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    height: 100%;
+  }
+
+  .RabbitHole__right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .RabbitHole__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-32);
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--white);
+    box-sizing: border-box;
+    transition: transform var(--transition-duration-standard)
+      var(--transition-easing);
+  }
+
+  .RabbitHole__card:hover {
+    transform: translateY(-0.1875rem);
+  }
+
+  .RabbitHole__card > :not(.RabbitHole__bg-img) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .RabbitHole__bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .RabbitHole__card--avoverse {
+    background-color: #160f29;
+    min-height: 22.5rem;
+    flex: 1;
+  }
+
+  .RabbitHole__card--articles {
+    background-color: var(--navy);
+    min-height: 22.5rem;
+    flex: 1;
+  }
+
+  .RabbitHole__card--news {
+    background-color: var(--blue);
+    border-radius: 0;
+    min-height: 46.5rem;
+    height: 100%;
+  }
+
+  .RabbitHole__card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: 100%;
+    gap: var(--space-16);
+  }
+
+  .RabbitHole__card-top--split {
+    justify-content: space-between;
+  }
+
+  .RabbitHole__btn-wrap {
+    flex-shrink: 0;
+  }
+
+  .RabbitHole__articles-visual {
+    max-width: 15.5rem;
+    pointer-events: none;
+  }
+
+  .RabbitHole__articles-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .RabbitHole__news-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto 0;
+    padding: var(--space-24) 0;
+  }
+
+  .RabbitHole__news-img {
+    width: 100%;
+    max-width: 19.5rem;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform var(--transition-duration-standard)
+      var(--transition-easing);
+  }
+
+  .RabbitHole__card--news:hover .RabbitHole__news-img {
+    transform: scale(1.02);
+  }
+
+  .RabbitHole__card-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    max-width: 23rem;
+  }
+
+  section.RabbitHole h3.RabbitHole__card-title {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-36);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin: 0;
+  }
+
+  section.RabbitHole p.RabbitHole__card-desc {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 800px) {
+    section.RabbitHole {
+      padding: var(--space-56) 0 var(--space-64);
+    }
+
+    .RabbitHole__header {
+      margin-bottom: var(--space-32);
+    }
+
+    section.RabbitHole h2.RabbitHole__heading {
+      font-size: var(--font-size-30);
+    }
+
+    section.RabbitHole p.RabbitHole__subheading {
+      font-size: var(--font-size-16);
+    }
+
+    .RabbitHole__left,
+    .RabbitHole__right {
+      height: auto;
+    }
+
+    .RabbitHole__card {
+      padding: var(--space-24);
+      gap: var(--space-24);
+      flex: none;
+      height: auto;
+    }
+
+    .RabbitHole__card--avoverse {
+      flex: none;
+      min-height: 18rem;
+      height: auto;
+    }
+
+    .RabbitHole__card--articles,
+    .RabbitHole__card--news {
+      flex: none;
+      min-height: 0;
+      height: auto;
+    }
+
+    .RabbitHole__card-bottom {
+      padding-bottom: var(--space-4);
+    }
+
+    section.RabbitHole p.RabbitHole__card-desc {
+      height: auto;
+      max-height: none;
+    }
+
+    .RabbitHole__card-top--split {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: var(--space-20);
+    }
+
+    .RabbitHole__card-top--split .RabbitHole__btn-wrap {
+      align-self: flex-end;
+    }
+
+    .RabbitHole__articles-visual {
+      max-width: 14rem;
+    }
+
+    section.RabbitHole h3.RabbitHole__card-title {
+      font-size: var(--font-size-24);
+    }
+  }
+</style>

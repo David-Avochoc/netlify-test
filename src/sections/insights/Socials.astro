@@ -1,0 +1,338 @@
+---
+import Container from "@/components/global/Container.astro";
+
+export interface SocialCardItem {
+  type?: "image" | "video";
+  src: string;
+  poster?: string;
+  alt?: string;
+  href?: string;
+  rotation?: string;
+}
+
+export interface SocialLinkItem {
+  platform: "linkedin" | "instagram" | "facebook";
+  href: string;
+  label?: string;
+}
+
+interface Props {
+  cards?: SocialCardItem[];
+  socialLinks?: SocialLinkItem[];
+  backgroundColor?: string;
+  class?: string;
+}
+
+const {
+  cards = [
+    {
+      type: "image",
+      src: "/images/backgrounds/cards/Dom-Socials.png",
+      alt: "The AvoChoc Perspective",
+      href: "#",
+      rotation: "-2.2deg",
+    },
+    {
+      type: "image",
+      src: "/images/backgrounds/cards/Avochoc-Socials.png",
+      alt: "A conversation happening in our channels",
+      href: "#",
+      rotation: "2.4deg",
+    },
+    {
+      type: "image",
+      src: "/images/backgrounds/cards/AiAgent-socials.png",
+      alt: "Shipping AI - Works on local",
+      href: "#",
+      rotation: "-2.4deg",
+    },
+    {
+      type: "image",
+      src: "/images/backgrounds/cards/Wisdom-socials.png",
+      alt: "Wisdom Ownership Audacity Heart",
+      href: "#",
+      rotation: "0deg",
+    },
+    {
+      type: "video",
+      src: " /images/backgrounds/cards/02 — AI Tasks Captured.mp4.mp4",
+      poster: "/images/insights/social-card-5-poster.webp",
+      alt: "The data is everywhere. We just know where to stand.",
+      href: "#",
+      rotation: "2.6deg",
+    },
+  ],
+  socialLinks = [
+    { platform: "linkedin", href: "#", label: "Follow us on LinkedIn" },
+    { platform: "instagram", href: "#", label: "Follow us on Instagram" },
+    { platform: "facebook", href: "#", label: "Follow us on Facebook" },
+  ],
+  backgroundColor = "var(--grey-200)",
+  class: customClass = "",
+} = Astro.props;
+
+const defaultRotations = ["-2.2deg", "2.4deg", "-2.4deg", "0deg", "2.6deg"];
+
+const isVideoCard = (card: SocialCardItem) =>
+  card.type === "video" || /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(card.src || "");
+---
+
+<section
+  class:list={["socials", customClass]}
+  style={`--socials-bg: ${backgroundColor};`}
+  data-socials
+>
+  <Container class="socials__container">
+    <div class="socials__deck">
+      {cards.map((card, index) => {
+        const rotation =
+          card.rotation ?? defaultRotations[index % defaultRotations.length];
+        const isVideo = isVideoCard(card);
+        const Tag = card.href ? "a" : "div";
+
+        return (
+          <Tag
+            href={card.href}
+            class="socials__card"
+            style={`--card-rotate: ${rotation}; --card-z: ${index + 1};`}
+            data-socials-card
+          >
+            <div class="socials__media">
+              {isVideo ? (
+                <video
+                  src={card.src}
+                  poster={card.poster}
+                  class="socials__video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label={card.alt || "Social video post"}
+                />
+              ) : (
+                <img
+                  src={card.src}
+                  alt={card.alt || `Social post ${index + 1}`}
+                  class="socials__img"
+                  loading="lazy"
+                />
+              )}
+            </div>
+          </Tag>
+        );
+      })}
+    </div>
+
+    {socialLinks.length > 0 && (
+      <div class="socials__footer">
+        <div class="socials__links">
+          {socialLinks.map((link) => (
+            <a
+              href={link.href}
+              class="socials__link"
+              aria-label={link.label || link.platform}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                link.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
+            >
+              {link.platform === "linkedin" && (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M13.632 13.632H11.27V9.932C11.27 9.05 11.254 7.915 10.041 7.915C8.81 7.915 8.622 8.876 8.622 9.869V13.632H6.261V6.026H8.528V7.065H8.56C8.876 6.467 9.647 5.836 10.798 5.836C13.192 5.836 13.633 7.412 13.633 9.461L13.632 13.632ZM3.559 4.986C2.8 4.986 2.189 4.373 2.189 3.616C2.189 2.86 2.8 2.247 3.559 2.247C4.315 2.247 4.929 2.86 4.929 3.616C4.929 4.373 4.315 4.986 3.559 4.986ZM4.741 13.632H2.375V6.026H4.741V13.632ZM14.812 0H1.185C0.531 0 0 0.518 0 1.157V14.843C0 15.483 0.531 16 1.185 16H14.812C15.466 16 16 15.483 16 14.843V1.157C16 0.518 15.466 0 14.812 0Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              )}
+
+              {link.platform === "instagram" && (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="1.5"
+                    y="1.5"
+                    width="13"
+                    height="13"
+                    rx="3.5"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                  />
+                  <circle
+                    cx="8"
+                    cy="8"
+                    r="3"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                  />
+                  <circle cx="11.6" cy="4.4" r="0.85" fill="currentColor" />
+                </svg>
+              )}
+
+              {link.platform === "facebook" && (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 11.993 2.92547 15.3027 6.75 15.9028V10.3125H4.71875V8H6.75V6.2375C6.75 4.2325 7.94438 3.125 9.77172 3.125C10.6467 3.125 11.5625 3.28125 11.5625 3.28125V5.25H10.5538C9.56 5.25 9.25 5.86672 9.25 6.5V8H11.4688L11.1141 10.3125H9.25V15.9028C13.0745 15.3027 16 11.993 16 8Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              )}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </Container>
+</section>
+
+<style>
+  section.socials {
+    width: 100%;
+    background-color: var(--socials-bg, var(--grey-200));
+    padding-block: var(--space-80);
+    font-family: var(--font-family-primary);
+    overflow-x: clip;
+  }
+
+  .socials__deck {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-24) 0;
+  }
+
+  .socials__card {
+    position: relative;
+    z-index: var(--card-z, 1);
+    flex: 0 0 23.5%;
+    width: 23.5%;
+    margin-left: -4.4%;
+    border-radius: var(--border-radius-xsmall);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transform: rotate(var(--card-rotate, 0deg));
+    transform-origin: center center;
+    box-shadow: 0 0.75rem 2.25rem rgba(15, 18, 40, 0.12);
+  }
+
+  .socials__card:first-child {
+    margin-left: 0;
+  }
+
+  .socials__card:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  .socials__media {
+    width: 100%;
+    aspect-ratio: 4 / 5.4;
+    border-radius: var(--border-radius-xsmall);
+    overflow: hidden;
+    background-color: var(--white);
+  }
+
+  .socials__img,
+  .socials__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .socials__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: var(--space-48);
+  }
+
+  .socials__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .socials__link {
+    width: 2.375rem;
+    height: 2.25rem;
+    border: 1px solid rgba(29, 34, 71, 0.45);
+    background-color: transparent;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-duration-fast) var(--transition-easing),
+      color var(--transition-duration-fast) var(--transition-easing),
+      border-color var(--transition-duration-fast) var(--transition-easing);
+  }
+
+  .socials__link:hover {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  .socials__link:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  @media screen and (max-width: 800px) {
+    section.socials {
+      padding: var(--space-56) 0 var(--space-56);
+    }
+
+    .socials__deck {
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: var(--space-24) var(--space-8) var(--space-32);
+    }
+
+    .socials__deck::-webkit-scrollbar {
+      display: none;
+    }
+
+    .socials__card {
+      flex: 0 0 74%;
+      width: 74%;
+      margin-left: -10%;
+      scroll-snap-align: center;
+    }
+
+    .socials__card:first-child {
+      margin-left: 0;
+    }
+
+    .socials__footer {
+      margin-top: var(--space-24);
+    }
+  }
+</style>

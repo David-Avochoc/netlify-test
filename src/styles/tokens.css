@@ -64,6 +64,7 @@ html {
     --gradient-cyan-lime: linear-gradient(27deg, #00FEFC 8.33%, #D2EF6A 91.67%);
     --gradient-lime-blue: linear-gradient(90deg, #D2EF6A -11.71%, #02D1FE 140%);
     --gradient-green-lime: linear-gradient(90deg, #00BD7F 0%, #CCF04F 100%);
+    --gradient-purple-lime: linear-gradient(90deg, #9E47FF 37.68%, #D2EF6A 61.27%);
     --gradient-green-navy-cyan: linear-gradient(107deg, #016460 -5.24%, #1D2247 35.87%, #2B4E6B 60.53%, #62FAFA 114.48%);
     --gradient-green-white: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 35%, #006662 100%);
     --gradient-navy-white: linear-gradient(180deg, #1D2247 0%, #CCCDD5 69.23%, #FFF 86.94%);

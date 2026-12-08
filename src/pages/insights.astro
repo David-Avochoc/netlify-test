@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InsightsHero from "../sections/insights/InsightsHero.astro";
+import PickYourRabit from "../sections/insights/PickYourRabit.astro";
+import AvoShowcase from "@/sections/insights/SideHustles.astro";
+import GoodStuff from "@/sections/insights/GoodStuff.astro";
+import ContactFooter from "@/sections/shared-sections/ContactFooter.astro";
+import InsightsBanner from "@/sections/insights/InsightsBanner.astro";
+import Playlist from "@/sections/insights/Playlist.astro";
+import Socials from "../sections/insights/Socials.astro";
+---
+
+<BaseLayout title="Insights" description="Progress Done Properly">
+  <InsightsHero />
+  <PickYourRabit />
+  <InsightsBanner />
+  <Playlist />
+
+  <AvoShowcase
+    leftCard={{
+      image: "/images/backgrounds/cards/Zinzi.webp",
+      isGif: true,
+      authorName: "Zinzi May",
+      authorRole: "Designer/Art Director",
+      authorAvatar: "/images/backgrounds/cards/Zinzi-ICON.png",
+      href: "https://www.behance.net/zinzimay",
+    }}
+    middleTopCard={{
+      image: "/images/backgrounds/cards/AvoSideHustleZinzi.webp",
+      authorName: "Zinzi May",
+      authorRole: "Designer/Art Director",
+      authorAvatar: "/images/backgrounds/cards/Zinzi-ICON.png",
+      href: "https://www.behance.net/gallery/59752475/FULLYalive-Website-Illustrations",
+    }}
+    middleBottomCard={{
+      image: "/images/backgrounds/cards/AvoSideHustleTravis.webp",
+      authorName: "Travis van Antwerp",
+      authorRole: "Engineer/Avid Gamer",
+      authorAvatar: "/images/backgrounds/cards/Travis-Icon.png",
+      href: "https://www.youtube.com/watch?v=njIQtVfz-bQ",
+    }}
+    rightCard={{
+      image: "/images/backgrounds/cards/Travis.webp",
+      isGif: true,
+      authorName: "Travis van Antwerp",
+      authorRole: "Engineer/Artist",
+      authorAvatar: "/images/backgrounds/cards/Travis-Icon.png",
+      href: "https://www.youtube.com/watch?v=kTOqw3IyK9I&list=PLSzdfSUdE16k",
+    }}
+  />
+  <Socials />
+  <GoodStuff />
+  <ContactFooter />
+</BaseLayout>

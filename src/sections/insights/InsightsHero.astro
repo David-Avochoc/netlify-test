@@ -1,0 +1,70 @@
+---
+import Hero from "@/sections/shared-sections/Hero.astro";
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+---
+
+<section class="insights-section">
+  <Hero backgroundImage="/images/backgrounds/hero/hero_image.webp">
+    <Container>
+      <Columns class="insights-container" layout="50-50" align="stretch">
+        <div class="insights-left">
+          <h1>Come in, look around.</h1>
+        </div>
+        <div class="insights-right">
+          <p>
+            This is where our engineers, designers, strategists and leadership
+            upload content about what we're building, what's changing, what
+            isn't working, and what we've learned the hard way.
+          </p>
+        </div>
+      </Columns>
+    </Container>
+  </Hero>
+</section>
+
+<style>
+  .insights-section {
+    position: relative;
+  }
+
+  :global(.insights-container.columns--stack) {
+    min-height: 22.813rem;
+  }
+
+  .insights-left h1 {
+    font-size: var(--font-size-60);
+    font-weight: var(--font-weight-semibold);
+    color: var(--white);
+    letter-spacing: -0.075rem;
+  }
+
+  .insights-left .gradient-text {
+    background: var(--gradient-cyan-lime);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline;
+  }
+
+  .insights-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .insights-right p {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-regular);
+    color: var(--white);
+    padding-bottom: var(--space-24);
+    max-width: 36.68rem;
+    margin-top: auto;
+    margin-bottom: 0px;
+  }
+
+  .hero__highlight {
+    display: flex;
+    width: 100%;
+  }
+</style>

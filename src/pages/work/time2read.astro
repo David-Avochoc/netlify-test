@@ -1,0 +1,153 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Time2ReadHero from "@/sections/caseStudy/Time2Read/Time2ReadHero.astro";
+import CaseStudyHeading from "@/components/CaseStudies/CaseStudyHeading.astro";
+import CaseStudyResult from "@/components/CaseStudies/CaseStudyResult.astro";
+import CaseStudyTheBuild from "@/components/CaseStudies/CaseStudyTheBuild.astro";
+import CaseStudyThatMatters from "@/components/CaseStudies/CaseStudyThatMatters.astro";
+import CaseStudyTechStack from "@/components/CaseStudies/CaseStudyTechStack.astro";
+import CaseStudyClientTestimonial from "@/components/CaseStudies/CaseStudyClientTestimonial.astro";
+import Time2ReadFooter from "@/sections/caseStudy/Time2Read/Time2ReadFooter.astro";
+import ourWork from "@/data/ourWork.js";
+import ContactFooter from "@/sections/shared-sections/ContactFooter.astro";
+
+const project = ourWork.find((item) => item.slug === "time2read");
+
+if (!project) {
+  throw new Error("Time2Read project not found in ourWork.js");
+}
+---
+
+<BaseLayout
+  title="time2read"
+  description="Time2Read. Educational technology for reading development, early-stage."
+>
+  <Time2ReadHero />
+  <CaseStudyHeading
+    title={project.description}
+    tags={project.tags}
+    background="var(--white)"
+    textColor="var(--navy)"
+    lineColor="var(--navy)"
+  />
+  <CaseStudyResult
+    layout="1"
+    title="The Result"
+    statementBold="Zero downtime,"
+    statementRegular="across a live device migration."
+    card1="Alert accuracy held through a hardware migration that would've forced most platforms into a rebuild."
+    card2="The MQTT integration handling device telemetry ran untouched, throughout."
+    card3="Requirements iterated continuously. The platform never went down for it."
+    defaultIcon="/images/visuals/TheResult.svg"
+    backgroundColor="var(--white)"
+    glowColor="var(--lime)"
+    textColor="var(--navy)"
+    cardBackground="var(--grey-100)"
+    cardTextColor="var(--navy)"
+  />
+  <CaseStudyTheBuild
+    rows={2}
+    rowLayouts={["50-50", "50-50"]}
+    items={[
+      {
+        backgroundColor: "var(--grey-100)",
+        image: "/images/backgrounds/cards/time2read-img1.webp",
+        imageAlt: "Platform dashboard",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+      {
+        backgroundColor: "#00D0A4",
+        title: "The Build",
+        cards: [
+          {
+            icon: "/images/visuals/TheResult.svg",
+            text: "Five platforms had to behave consistently, not just run alongside each other",
+          },
+          {
+            icon: "/images/visuals/TheResult.svg",
+            text: "Schools, private learners and administrators each needed their own coherent experience",
+          },
+        ],
+        text: "Time2Read needed its curriculum delivered reliably to Foundation Phase learners, five to nine years old, across five platforms, with zero tolerance for a confusing interface or a broken login.",
+      },
+      {
+        image: "/images/backgrounds/cards/time2read-img2.webp",
+        imageAlt: "gritcargo features",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+      {
+        backgroundVideo: "/videos/time2read-post45.mp4",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+    ]}
+  />
+  <CaseStudyThatMatters
+    title="THE DECISIONS THAT MATTERED"
+    statement="That's not luck. That's what decoupled architecture is for."
+    backgroundColor="var(--white)"
+    textColor="var(--navy)"
+    items={[
+      {
+        tag: "Ecosystem",
+        text: "We built the ecosystem around Time2Read's own curriculum, not a generic tool retrofitted to fit it.",
+        image: "/images/backgrounds/cards/time2read-ecosystem.webp",
+        backgroundColor: "#FDD66F",
+        textColor: "var(--navy)",
+        mediaPadding: "0rem",
+      },
+      {
+        tag: "Independent Components",
+        text: "We split the system into independent components: learner apps, backend, admin portal. Each built, tested and maintained without risking the others.",
+        image: "/images/backgrounds/cards/time2read-components.webp",
+        backgroundColor: "#BADD5A",
+        textColor: "var(--navy)",
+        mediaPadding: "var(--space-24) 0 0 var(--space-44)",
+      },
+      {
+        tag: "Simple Experience",
+        text: "We kept the learner experience simple. The complexity stayed where it belonged: the backend and the admin portal.",
+        image: "/images/backgrounds/cards/time2read-product.webp",
+        backgroundColor: "#00D0A4",
+        textColor: "var(--navy)",
+        mediaPadding: "0rem",
+      },
+    ]}
+  />
+  <CaseStudyTechStack
+    layout="layout-3"
+    backgroundColor="var(--white)"
+    blockColor="#F5A800"
+    logos={[
+      "/images/logos/TechStack/CaseStudyLogosLaravel.svg",
+      "/images/logos/TechStack/CaseStudyLogosDocker.svg",
+      "/images/logos/TechStack/CaseStudyLogosAWS.svg",
+      "/images/logos/TechStack/CaseStudyLogosHTNL5Dark.svg",
+      "/images/logos/TechStack/CaseStudyLogosMYSQL.svg",
+      "/images/logos/TechStack/CaseStudyLogosAngular.svg",
+      "/images/logos/TechStack/CaseStudyLogosTypeScript.svg",
+    ]}
+  />
+  <CaseStudyClientTestimonial
+    layout="layout-1"
+    backgroundColor="var(--grey-100)"
+    title="WORDS FROM Time2Read"
+    logoSrc="/images/logos/LogoCards/Time2Read-logo-card.svg"
+    sentBubbleColor="#00D0A4"
+    sentTextColor="var(--navy)"
+    receivedBubbleColor="var(--grey)"
+    receivedTextColor="var(--navy)"
+    avatarBackgroundColor="#FDD66F"
+    avatarIconColor="var(--navy)"
+    loop={true}
+    message1="Working with AvoChoc has been an absolute delight! Their team is always ready and willing to help, providing excellent support whenever we need it."
+    message2="They are quick to resolve any problems and take the time to explain solutions in a clear and easy-to-understand way. It is truly a pleasure to work with a team that is so responsive, professional, and committed to helping their clients."
+    message3="What we especially appreciate is their ongoing commitment to improving our app. They are constantly looking for ways to make our daily experience simpler and more efficient, while listening to our feedback and implementing changes that genuinely benefit us as users. We highly value our partnership with AvoChoc and are grateful for their continued support and dedication."
+    clientName="Ursula Eggers"
+    clientRole="Social Media Manager"
+  />
+  <Time2ReadFooter />
+  <ContactFooter />
+</BaseLayout>

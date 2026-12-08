@@ -1,0 +1,125 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BTCorpHero from "@/sections/caseStudy/Btcorp/BTCorpHero.astro";
+import CaseStudyHeading from "@/components/CaseStudies/CaseStudyHeading.astro";
+import CaseStudyResult from "@/components/CaseStudies/CaseStudyResult.astro";
+import CaseStudyTheBuild from "@/components/CaseStudies/CaseStudyTheBuild.astro";
+import CaseStudyThatMatters from "@/components/CaseStudies/CaseStudyThatMatters.astro";
+import CaseStudyTechStack from "@/components/CaseStudies/CaseStudyTechStack.astro";
+import ourWork from "@/data/ourWork.js";
+import ContactFooter from "@/sections/shared-sections/ContactFooter.astro";
+
+const project = ourWork.find((item) => item.slug === "btcorp");
+
+if (!project) {
+  throw new Error("BTCorp project not found in ourWork.js");
+}
+---
+
+<BaseLayout
+  title="BTCorp"
+  description="BT Corp. Fleet mobility platform, regional network, built for national rollout."
+>
+  <BTCorpHero />
+  <CaseStudyHeading
+    title={project.description}
+    tags={project.tags}
+    background="var(--white)"
+    textColor="var(--navy)"
+    lineColor="var(--navy)"
+  />
+  <CaseStudyResult
+    layout="1"
+    title="The Result"
+    statementRegular="A roadmap the client can finally plan around."
+    card1="Moved from a ten-month impasse to a production-ready platform"
+    card2="Self-service onboarding replaced an admin-assisted process and now takes under a minute"
+    card3="Authentication is owned in-house, and the platform is structured for wider rollout by fleet, region and province"
+    defaultIcon="/images/visuals/TheResult.svg"
+    backgroundColor="var(--white)"
+    glowColor="#26A9E0"
+    textColor="var(--navy)"
+    cardBackground="var(--grey-100)"
+    cardTextColor="var(--navy)"
+  />
+  <CaseStudyTheBuild
+    rows={2}
+    rowLayouts={["50-50", "full"]}
+    backgroundColor="var(--white)"
+    textColor="var(--navy)"
+    cardBackgroundColor="var(--white)"
+    cardTextColor="var(--navy)"
+    items={[
+      {
+        backgroundColor: "#26A9E0",
+        image: "/images/backgrounds/cards/btcorp-taxi.webp",
+        imageAlt: "BTCorp",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+      {
+        backgroundColor: "#26A9E0",
+        title: "The Build",
+        cards: [
+          {
+            icon: "/images/visuals/TheResult.svg",
+            text: "The infrastructure was solid but unproven, so it had to be kept, not replaced",
+          },
+          {
+            icon: "/images/visuals/TheResult.svg",
+            text: "Every month of delay cost market credibility, and recovery couldn't give up ground already gained",
+          },
+        ],
+        text: "BT Corp needed to recover a live platform rebuild. The previous vendor had left it without validated requirements, without a design process, and without proof that business-critical flows worked.",
+      },
+      {
+        backgroundImage: "/images/backgrounds/cards/btcorp-dashboard.webp",
+        backgroundFit: "fill",
+        padding: "var(--space-32) 0",
+      },
+    ]}
+  />
+  <CaseStudyThatMatters
+    title="THE DECISIONS THAT MATTERED"
+    statement="One system. Every school and learner, managed in one place."
+    backgroundColor="var(--white)"
+    textColor="var(--navy)"
+    items={[
+      {
+        tag: "UX Audit",
+        text: "We audited before we coded. Our business analyst ran a deep-dive of the codebase and the unvalidated requirements. Then we rebuilt the UI/UX in Figma with the client. It was the first validated starting point the project had ever had.",
+        image: "/images/backgrounds/cards/BTCorp-Workflow.webp",
+        backgroundColor: "#AEC1CF",
+        textColor: "var(--navy)",
+      },
+      {
+        tag: "Built Forward",
+        text: "We built forward on the inherited stack. The .NET, Angular and Azure foundation stayed in place. New features were layered onto a base that was sound, just never stabilised.",
+        image: "/images/backgrounds/cards/gritcargo-integration.webp",
+        backgroundColor: "#26A9DF",
+        textColor: "var(--navy)",
+      },
+      {
+        tag: "In-House Authentication",
+        text: "We took authentication in-house. That meant more effort upfront, but no dependency on a third party for a critical system function.",
+        image: "/images/backgrounds/cards/iMSense.webp",
+        backgroundColor: "#1A75BA",
+        textColor: "var(--navy)",
+      },
+    ]}
+  />
+  <CaseStudyTechStack
+    layout="layout-4"
+    backgroundColor="var(--white)"
+    blockColor="#1A75BA"
+    logos={[
+      "/images/logos/TechStack/CaseStudyLogosC-lght.svg",
+      "/images/logos/TechStack/CaseStudyLogosAngular-lght.svg",
+      "/images/logos/TechStack/CaseStudyLogoAzure-lght.svg",
+      "/images/logos/TechStack/CaseStudyLogosNet-lght.svg",
+      "/images/logos/TechStack/CaseStudyLogosFigma-lgth.svg",
+      "/images/logos/TechStack/CaseStudyLogoTS-lght.svg",
+    ]}
+  />
+  <ContactFooter />
+</BaseLayout>

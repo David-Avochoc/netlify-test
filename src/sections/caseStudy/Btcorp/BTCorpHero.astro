@@ -1,0 +1,49 @@
+---
+import Hero from "@/sections/shared-sections/Hero.astro";
+import Container from "@/components/global/Container.astro";
+---
+
+<section class="btcorp-hero-section">
+  <Hero backgroundImage="/images/backgrounds/hero/BTCorp-Hero.webp">
+    <Container>
+      <div class="btcorp-hero-inner">
+        <img src="/images/logos/LogoCards/BTCorp-lght.svg" />
+        <h1>
+          BT Corp. Fleet mobility platform, regional network, built for national
+          rollout.
+        </h1>
+      </div>
+    </Container>
+  </Hero>
+</section>
+
+<style>
+  .btcorp-hero-inner {
+    padding-left: calc(var(--space-64) + var(--space-16));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+  .btcorp-hero-inner img {
+    max-width: 11rem;
+  }
+  .btcorp-hero-inner {
+    max-width: 35rem;
+  }
+  :global(.btcorp-hero-inner h1) {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-regular);
+    color: var(--white);
+  }
+
+  @media only screen and (max-width: 799px) {
+    :global(.btcorp-hero-section.columns--stack) {
+      padding-top: calc(2.5rem + var(--space-24));
+      min-height: calc(100dvh - 6.875rem);
+    }
+    .btcorp-hero-section h1 {
+      font-size: var(--font-size-48);
+      letter-spacing: -0.06rem;
+    }
+  }
+</style>

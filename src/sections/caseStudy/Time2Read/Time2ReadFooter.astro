@@ -1,0 +1,79 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+import PrimaryBtn from "@/components/buttons/PrimaryBtn.astro";
+---
+
+<section class="Time2Read-Footer-section">
+  <Container>
+    <Columns
+      class="Time2Read-Footer-section__columns"
+      layout="50-50"
+      gap="var(--space-20)"
+    >
+      <div class="Time2Read-Footer-left"></div>
+      <div class="Time2Read-Footer-right">
+        <video
+          class="Time2Read-Footer-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-hidden="true"
+        >
+          <source src="/videos/time2read-post50.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </Columns>
+
+    <!-- COMMENTED OUT UNTIL DOWNLOADABLE CASE STUDY PROVIDED
+    <div class="CaseStudy-CTA">
+      <PrimaryBtn
+        href="#"
+        text="Download Full Case Study"
+        background="var(--lime)"
+        textColor="var(--navy)"
+      />
+    </div>
+-->
+  </Container>
+</section>
+
+<style>
+  .Time2Read-Footer-section {
+    padding-block: var(--space-80);
+  }
+  .Time2Read-Footer-left {
+    background-image: url("/images/backgrounds/section/time2read-footer-img1.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 43.75rem;
+  }
+  .Time2Read-Footer-right {
+    position: relative;
+    overflow: hidden;
+    min-height: 43.75rem;
+  }
+  .Time2Read-Footer-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  /*
+      .CaseStudy-CTA {
+        margin-top: var(--space-48);
+        text-align: center;
+      }
+      :global(.CaseStudy-CTA .primary-btn__arrow) {
+        background: var(--grey) !important;
+      }
+      :global(.CaseStudy-CTA .primary-btn__arrow img) {
+        transform: rotate(85deg);
+      }
+    */
+</style>

@@ -1,0 +1,179 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SpotifyHero from "@/sections/caseStudy/SpotifyMOM/SpotifyHero.astro";
+import CaseStudyHeading from "@/components/CaseStudies/CaseStudyHeading.astro";
+import CaseStudyResult from "@/components/CaseStudies/CaseStudyResult.astro";
+import CaseStudyTheBuild from "@/components/CaseStudies/CaseStudyTheBuild.astro";
+import CaseStudyThatMatters from "@/components/CaseStudies/CaseStudyThatMatters.astro";
+import CaseStudyTechStack from "@/components/CaseStudies/CaseStudyTechStack.astro";
+import CaseStudyClientTestimonial from "@/components/CaseStudies/CaseStudyClientTestimonial.astro";
+import SpotifyMomExplore from "@/sections/caseStudy/SpotifyMOM/SpotifyMOMExplore.astro";
+import SpotifyMOMFooter from "@/sections/caseStudy/SpotifyMOM/SpotifyMOMFooter.astro";
+import ourWork from "@/data/ourWork.js";
+import ContactFooter from "@/sections/shared-sections/ContactFooter.astro";
+
+const project = ourWork.find((item) => item.slug === "spotifymom");
+
+if (!project) {
+  throw new Error("SpotifyMom project not found in ourWork.js");
+}
+---
+
+<BaseLayout
+  title="SpotifyMom"
+  description="Building MOM's Digital Home, Phase by Phase."
+>
+  <SpotifyHero />
+  <CaseStudyHeading
+    title={project.description}
+    tags={project.tags}
+    tagBackground="var(--black-20)"
+    background="var(--black)"
+    textColor="var(--white)"
+    lineColor="var(--white)"
+  />
+  <CaseStudyResult
+    layout="layout-2"
+    title="The Result"
+    statementRegular={"Three fixed deadlines.\nZero missed launches."}
+    card1="Delivered on time and on budget, across three consecutive releases"
+    card2="Zero disruption to the live experience through all three launches"
+    card3="One destination for fans to discover artists, buy tickets, shop merchandise and share MOMents"
+    defaultIcon="/images/visuals/TheResultWhite.svg"
+    backgroundColor="var(--black)"
+    glowColor="radial-gradient(circle at 0% 100%, #FF7A00 0%, #B8E600 6%, #188A2C 10%, #041A6B 15%, transparent 22%)"
+    textColor="var(--white)"
+    cardBackground="var(--black-20)"
+    cardTextColor="var(--white)"
+  />
+  <CaseStudyTheBuild
+    rows={2}
+    rowLayouts={["50-50", "full"]}
+    rowMargins={["0", "var(--space-42) 0 0"]}
+    backgroundColor="var(--black)"
+    textColor="var(--white)"
+    cardBackgroundColor="#1E1E1F"
+    cardTextColor="var(--white)"
+    items={[
+      {
+        backgroundColor: "var(--black)",
+        backgroundVideo: "/videos/Spotify_HOT-MOM-Dubane_Umbaso.mp4",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+      {
+        backgroundColor: "var(--black)",
+        title: "The Build",
+        cards: [
+          {
+            icon: "/images/visuals/TheResultWhite.svg",
+            text: "Each phase launched onto a site fans were already using, without breaking what they expected",
+          },
+          {
+            icon: "/images/visuals/TheResultWhite.svg",
+            text: "The campaign calendar didn't move. The build had to hit three fixed dates in a row",
+          },
+        ],
+        text: "The brief was to translate MOM's creative energy into a website as alive as the festival itself, built in three phases tied to fixed campaign dates that couldn't move.",
+      },
+      {
+        backgroundImage: "/images/backgrounds/cards/spotifymom-events.webp",
+        backgroundImageMobile:
+          "/images/backgrounds/cards/spotify-events-mobile.webp",
+        backgroundFit: "fill",
+        backgroundFitMobile: "contain",
+        padding: "var(--space-32) 0",
+      },
+    ]}
+  />
+  <CaseStudyThatMatters
+    title="THE DECISIONS THAT MATTERED"
+    statement="The deadline wasn't the risk. Losing the thread between creative vision and delivery was."
+    backgroundColor="var(--black)"
+    textColor="var(--white)"
+    chevron="light"
+    items={[
+      {
+        tag: "Real Milestones",
+        text: "We matched the rollout to the campaign's real milestones, not the other way around. Three releases, each staged and signed off before going live.",
+        image: "/images/backgrounds/cards/Spotify-Workflow.webp",
+        backgroundColor: "#79716B",
+        textColor: "var(--white)",
+      },
+      {
+        tag: "WordPress",
+        text: "We chose WordPress over a custom build. Speed and content agility over flexibility, deliberately.",
+        image: "/images/backgrounds/cards/Spotify-Wordpress.webp",
+        backgroundColor: "#424242",
+        textColor: "var(--white)",
+        mediaPadding: "var(--space-24) 0 0 var(--space-24)",
+      },
+      {
+        tag: "Daily Backups",
+        text: "We ran daily backups throughout. A safety net for a fast-moving, live release schedule.",
+        image: "/images/backgrounds/cards/PhotoReelStack.webp",
+        backgroundColor: "#1E1E1F",
+        textColor: "var(--white)",
+      },
+    ]}
+  />
+  <CaseStudyTechStack
+    layout="layout-2"
+    backgroundColor="var(--black)"
+    blockColor="#1E1E1F"
+    logos={[
+      "/images/logos/TechStack/CaseStudyLogoWordPress-lght.svg",
+      "/images/logos/TechStack/CaseStudyLogosPostGress.svg",
+      "/images/logos/TechStack/CaseStudyLogosNexJS.svg",
+      "/images/logos/TechStack/CaseStudyLogosHTML5.svg",
+      "/images/logos/TechStack/CaseStudyLogosCSS.svg",
+    ]}
+  />
+  <CaseStudyClientTestimonial
+    layout="layout-2"
+    title="Words from the client"
+    backgroundColor="var(--black)"
+    titleColor="var(--white)"
+    chatWindowColor="var(--white)"
+    logoSrc="/images/logos/LogoCards/BCKRDS-lght.svg"
+    logoAlt="GritCargo"
+    secondaryLogoSrc="/images/logos/LogoCards/Spotify-logo-lght.svg"
+    secondaryLogoAlt="AvoChoc"
+    sentBubbleColor="var(--black)"
+    sentTextColor="var(--white)"
+    receivedBubbleColor="var(--grey-200)"
+    receivedTextColor="var(--navy)"
+    avatarBackgroundColor="var(--navy)"
+    avatarIconColor="var(--white)"
+    message1="The team at Avochoc are invaluable partners to us at BCKRDS and were critical to bringing the Spotify MOM DBN festival to life."
+    message2="They delivered a robust, interactive hub that kept our audience engaged and connected to the citywide events during the festival."
+    message3="Their flawless build handled the campaign's high demands effortlessly and significantly contributed to our project's success and our
+Spotify's impact during the campaign."
+    clientName="Samu Belle"
+    clientRole="Managing Director BCKRDS"
+    loop={true}
+  />
+  <SpotifyMomExplore
+    title="Explore MOM's Streetwear Partners"
+    partners={[
+      {
+        name: "Refuse",
+        logoSrc: "/images/logos/LogoCards/RefuseLogo.svg",
+        image: "/images/backgrounds/cards/SpotifyMOMRefuse (1).webp",
+        href: "#",
+      },
+      {
+        name: "RichManSkyf",
+        image: "/images/backgrounds/cards/SpotifyMOMSweater (1).webp",
+        href: "#",
+      },
+      {
+        name: "ElizabethDust",
+        image: "/images/backgrounds/cards/SpotifyMOMShirt (1).webp",
+        href: "#",
+      },
+    ]}
+  />
+  <SpotifyMOMFooter />
+  <ContactFooter />
+</BaseLayout>

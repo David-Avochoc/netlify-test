@@ -1,0 +1,155 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import GritCargoHero from "@/sections/caseStudy/GritCargo/GritCargoHero.astro";
+import CaseStudyHeading from "@/components/CaseStudies/CaseStudyHeading.astro";
+import CaseStudyResult from "@/components/CaseStudies/CaseStudyResult.astro";
+import CaseStudyTheBuild from "@/components/CaseStudies/CaseStudyTheBuild.astro";
+import CaseStudyThatMatters from "@/components/CaseStudies/CaseStudyThatMatters.astro";
+import CaseStudyTechStack from "@/components/CaseStudies/CaseStudyTechStack.astro";
+import CaseStudyClientTestimonial from "@/components/CaseStudies/CaseStudyClientTestimonial.astro";
+import GritCargoFooter from "@/sections/caseStudy/GritCargo/GritCargoFooter.astro";
+import ourWork from "@/data/ourWork.js";
+import ContactFooter from "@/sections/shared-sections/ContactFooter.astro";
+
+const project = ourWork.find((item) => item.slug === "gritcargo");
+
+if (!project) {
+  throw new Error("GritCargo project not found in ourWork.js");
+}
+---
+
+<BaseLayout
+  title="gritcargo"
+  description="GritCargo. Logistics and cargo visibility, early-stage."
+>
+  <GritCargoHero />
+  <CaseStudyHeading
+    title={project.description}
+    tags={project.tags}
+    background="var(--white)"
+    textColor="var(--navy)"
+    lineColor="var(--navy)"
+  />
+  <CaseStudyResult
+    layout="1"
+    title="The Result"
+    statementBold="Zero downtime,"
+    statementRegular="across a live device migration."
+    card1="Alert accuracy held through a hardware migration that would've forced most platforms into a rebuild."
+    card2="The MQTT integration handling device telemetry ran untouched, throughout."
+    card3="Requirements iterated continuously. The platform never went down for it."
+    defaultIcon="/images/visuals/TheResult.svg"
+    backgroundColor="var(--white)"
+    glowColor="var(--lime)"
+    textColor="var(--navy)"
+    cardBackground="var(--grey-100)"
+    cardTextColor="var(--navy)"
+  />
+  <CaseStudyTheBuild
+    rows={2}
+    rowLayouts={["50-50", "50-50"]}
+    items={[
+      {
+        backgroundColor: "var(--grey-100)",
+        image: "/images/backgrounds/cards/gritcargo-img1.webp",
+        imageAlt: "Platform dashboard",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+      {
+        backgroundColor: "#D0F8AB",
+        title: "The Build",
+        cards: [
+          {
+            icon: "/images/visuals/TheResult.svg",
+            text: "All device telemetry routed through a single third-party integration.",
+          },
+          {
+            icon: "/images/visuals/TheResult.svg",
+            text: "It shipped as a zero-downtime deployment, into an environment already handling live traffic.",
+          },
+        ],
+        text: "GritCargo needed a platform ingesting live sensor data, temperature, humidity, light, shock, tilt, from IoT devices in transit, with zero tolerance for drift or latency. Objectives shifted mid-build as customer conversations reshaped scope.",
+      },
+      {
+        image: "/images/backgrounds/cards/gritcargo-img2.webp",
+        imageAlt: "gritcargo features",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+      {
+        image: "/images/backgrounds/cards/gritcargo-img3.webp",
+        imageAlt: "gritcargo dashboard screens",
+        padding: "0px",
+        mobilePadding: "0px",
+      },
+    ]}
+  />
+  <CaseStudyThatMatters
+    title="THE DECISIONS THAT MATTERED"
+    statement="That's not luck. That's what decoupled architecture is for."
+    backgroundColor="var(--white)"
+    textColor="var(--navy)"
+    items={[
+      {
+        tag: "WORKFLOW",
+        text: "We mapped every workflow before writing code. Each one validated in Figma against a spec that was still evolving.",
+        video: "/videos/GritCargo_Workflow.mp4",
+        backgroundColor: "#E3FBCC",
+        textColor: "var(--navy)",
+      },
+      {
+        tag: "THIRD-PARTY INTEGRATION",
+        text: "We engineered around the third-party integration, not through it. Swapping a live dependency mid-platform is how monitoring becomes downtime.",
+        image: "/images/backgrounds/cards/gritcargo-integration.webp",
+        backgroundColor: "var(--lime)",
+        textColor: "var(--navy)",
+        mediaPadding: "var(--space-24) 0 0 var(--space-44)",
+      },
+      {
+        tag: "STEP",
+        text: "Hardware shifted from locking devices to RTL loggers. The architecture absorbed it without a rebuild.",
+        image: "/images/backgrounds/cards/iMSense.webp",
+        backgroundColor: "var(--green)",
+        textColor: "var(--navy)",
+      },
+    ]}
+  />
+  <CaseStudyTechStack
+    layout="layout-1"
+    backgroundColor="var(--white)"
+    blockColor="var(--lime)"
+    logos={[
+      "/images/logos/TechStack/CaseStudyLogosNest.svg",
+      "/images/logos/TechStack/CaseStudyLogosRedis.svg",
+      "/images/logos/TechStack/CaseStudyLogosKotlin.svg",
+      "/images/logos/TechStack/CaseStudyLogosfastAPI.svg",
+      "/images/logos/TechStack/CaseStudyLogosReact.svg",
+      "/images/logos/TechStack/CaseStudyLogosMQTT.svg",
+      "/images/logos/TechStack/CaseStudyLogosPOSTSQL.svg",
+      "/images/logos/TechStack/CaseStudyLogosSwift.svg",
+      "/images/logos/TechStack/CaseStudyLogosGoogleMaps.svg",
+      "/images/logos/TechStack/CaseStudyLogosDynamoDB.svg",
+    ]}
+  />
+  <CaseStudyClientTestimonial
+    layout="layout-1"
+    backgroundColor="var(--grey-100)"
+    title="WORDS FROM GRITCARGO"
+    logoSrc="/images/logos/GRITCARGO.svg"
+    sentBubbleColor="#53BA84"
+    sentTextColor="var(--navy)"
+    receivedBubbleColor="var(--grey)"
+    receivedTextColor="var(--navy)"
+    avatarBackgroundColor="var(--lime)"
+    avatarIconColor="var(--navy)"
+    loop={true}
+    message1="At GritCargo, and for me personally, we have the pleasure of working with an exceptional team at AvoChoc."
+    message2="Their developers and managers are trustworthy and extremely competent. They take extra care to ensure that what they deliver is of the highest quality."
+    message3="AvoChoc, as a strategic partner, has played an essential role in enabling our business, always being proactive and focused on execution."
+    clientName="Nick Kulenkampff"
+    clientRole="CTO, GritCargo"
+  />
+  <GritCargoFooter />
+  <ContactFooter />
+</BaseLayout>

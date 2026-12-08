@@ -1,0 +1,308 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+import SectionTitle from "@/components/ui/SectionTitle.astro";
+
+type ResultLayout =
+  "1" | "2" | "3" | "layout-1" | "layout-2" | "layout-3" | 1 | 2 | 3;
+
+interface Props {
+  layout?: ResultLayout;
+  title: string;
+  statementBold?: string;
+  statementRegular?: string;
+  card1?: string;
+  card2?: string;
+  card3?: string;
+  defaultIcon?: string;
+  layout2Icon?: string;
+  icon1?: string;
+  icon2?: string;
+  icon3?: string;
+  backgroundColor?: string;
+  glowColor?: string;
+  textColor?: string;
+  cardBackground?: string;
+  cardTextColor?: string;
+  class?: string;
+}
+
+const {
+  layout = "1",
+  title,
+  statementBold = "",
+  statementRegular = "",
+  card1,
+  card2,
+  card3,
+  defaultIcon,
+  layout2Icon = "/images/visuals/TheResultWhite.svg",
+  icon1,
+  icon2,
+  icon3,
+  backgroundColor = "var(--white)",
+  glowColor = "var(--lime)",
+  textColor = "var(--navy)",
+  cardBackground = "var(--grey-100)",
+  cardTextColor = "var(--navy)",
+  class: customClass = "",
+} = Astro.props;
+
+const rawLayout = String(layout).replace(/[^1-3]/g, "");
+const normalizedLayout: "1" | "2" | "3" =
+  rawLayout === "2" || rawLayout === "3" ? rawLayout : "1";
+
+const resolvedDefaultIcon =
+  defaultIcon ??
+  (normalizedLayout === "2" ? layout2Icon : "/images/visuals/TheResult.svg");
+
+const resolvedBg = backgroundColor.includes("gradient(")
+  ? backgroundColor
+  : glowColor.includes("gradient(")
+    ? `${glowColor}, ${backgroundColor}`
+    : glowColor && glowColor !== "transparent"
+      ? normalizedLayout === "1"
+        ? `radial-gradient(
+            65% 85% at 0% 100%,
+            color-mix(in srgb, ${glowColor} 58%, transparent) 0%,
+            color-mix(in srgb, ${glowColor} 30%, transparent) 42%,
+            color-mix(in srgb, ${glowColor} 8%, transparent) 72%,
+            transparent 100%
+          ), ${backgroundColor}`
+        : `radial-gradient(
+            circle at 0% 100%,
+            color-mix(in srgb, ${glowColor} 45%, transparent) 0%,
+            color-mix(in srgb, ${glowColor} 20%, transparent) 14%,
+            transparent 28%
+          ), ${backgroundColor}`
+      : backgroundColor;
+
+interface ResultCard {
+  text: string;
+  icon: string;
+}
+
+const rawCards: Array<{ text?: string; icon: string }> = [
+  { text: card1, icon: icon1 ?? resolvedDefaultIcon },
+  { text: card2, icon: icon2 ?? resolvedDefaultIcon },
+  { text: card3, icon: icon3 ?? resolvedDefaultIcon },
+];
+
+const cards: ResultCard[] = rawCards.filter(
+  (item): item is ResultCard =>
+    typeof item.text === "string" && item.text.length > 0,
+);
+---
+
+<section
+  class:list={["Result", `Result--layout-${normalizedLayout}`, customClass]}
+  style={`
+    --theresult-bg: ${resolvedBg};
+    --theresult-text-color: ${textColor};
+    --theresult-card-bg: ${cardBackground};
+    --theresult-card-text-color: ${cardTextColor};
+  `}
+>
+  <Container class="Result__container">
+    <Columns
+      layout="40-60"
+      gap="var(--space-20)"
+      align="stretch"
+      class="Result__columns"
+    >
+      <div class="Result__left">
+        <SectionTitle
+          title={title}
+          fontSize="var(--font-size-24)"
+          fontWeight="var(--font-weight-semibold)"
+          textTransform="uppercase"
+          color="var(--theresult-text-color)"
+          class="Result__title"
+        />
+
+        <p class="Result__statement">
+          {statementBold && (
+            <span class="Result__statement-bold">{statementBold}</span>
+          )}{" "}
+          {statementRegular && (
+            <span class="Result__statement-regular">{statementRegular}</span>
+          )}
+        </p>
+      </div>
+
+      <div class="Result__right">
+        <div class="Result__cards">
+          <slot>
+            {cards.map((card: ResultCard, index: number) => (
+              <article class="Result__card">
+                <div class="Result__icon" aria-hidden="true">
+                  <img src={card.icon} alt="" class="Result__icon-img" />
+                </div>
+
+                <div class="Result__card-body">
+                  <span class="Result__number">
+                    {String(index + 1).padStart(2, "0")}.
+                  </span>
+                  <p class="Result__text">{card.text}</p>
+                </div>
+              </article>
+            ))}
+          </slot>
+        </div>
+      </div>
+    </Columns>
+  </Container>
+</section>
+
+<style>
+  :global(.container.Result__container) {
+    padding-block: var(--space-80);
+    background: var(--theresult-bg);
+  }
+  .Result__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .Result__statement {
+    font-size: var(--font-size-36);
+    color: var(--theresult-text-color);
+    line-height: 1.2;
+    letter-spacing: -0.045rem;
+    max-width: 31.562rem;
+    white-space: pre-line;
+  }
+  .Result__statement-bold {
+    font-weight: var(--font-weight-medium);
+  }
+  .Result__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+  .Result__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 15.5rem);
+    gap: var(--space-20);
+    min-height: 21.125rem;
+  }
+  .Result__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    align-items: flex-start;
+    align-self: stretch;
+    padding: var(--space-32) var(--space-16);
+    border-radius: var(--border-radius-xsmall);
+    background-color: var(--theresult-card-bg);
+  }
+  .Result__icon {
+    width: 3.75rem;
+    height: 3.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .Result__icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .Result__number {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.4;
+    color: var(--theresult-card-text-color);
+    margin-bottom: var(--space-4);
+  }
+  .Result__text {
+    font-size: var(--font-size-20);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    color: var(--theresult-card-text-color);
+  }
+
+  @media screen and (max-width: 800px) {
+    :global(.container.Result__container) {
+      padding-block: var(--space-64);
+    }
+    :global(.Result__columns) {
+      display: flex !important;
+      flex-direction: column;
+      gap: 0 !important;
+    }
+
+    .Result__left,
+    .Result__right {
+      display: contents;
+    }
+
+    :global(.Result__title) {
+      order: 1;
+      margin-bottom: var(--space-32);
+    }
+
+    .Result__cards {
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-16);
+      min-height: auto;
+      height: auto;
+      margin-bottom: var(--space-32);
+    }
+
+    .Result__card {
+      grid-row: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: var(--space-40);
+      min-height: 22rem;
+      padding: var(--space-32) var(--space-16);
+    }
+
+    .Result__card:nth-child(1) {
+      order: 1;
+      position: sticky;
+      top: 55px;
+      z-index: 1;
+    }
+
+    .Result__card:nth-child(2) {
+      order: 2;
+      position: sticky;
+      top: 105px;
+      z-index: 2;
+    }
+
+    .Result__card:nth-child(3) {
+      order: 3;
+      position: sticky;
+      top: 155px;
+      z-index: 3;
+    }
+
+    .Result__icon {
+      margin-bottom: 0;
+    }
+
+    .Result__card-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .Result__number {
+      margin-bottom: 0;
+    }
+
+    section.Result p.Result__statement {
+      order: 3;
+      font-size: var(--font-size-30);
+      max-width: 100%;
+      margin: 0;
+    }
+  }
+</style>

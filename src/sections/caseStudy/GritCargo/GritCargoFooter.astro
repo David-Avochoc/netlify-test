@@ -1,0 +1,57 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+import PrimaryBtn from "@/components/buttons/PrimaryBtn.astro";
+---
+
+<section class="GritCargo-Footer-section">
+  <Container>
+    <Columns
+      class="GritCargo-Footer-section__columns"
+      layout="50-50"
+      gap="var(--space-20)"
+    >
+      <div class="GritCargo-Footer-left"></div>
+      <div class="GritCargo-Footer-right"></div>
+    </Columns>
+    <div class="CaseStudy-CTA">
+      <PrimaryBtn
+        href="#"
+        text="Download Full Case Study"
+        background="var(--lime)"
+        textColor="var(--navy)"
+      />
+    </div>
+  </Container>
+</section>
+
+<style>
+  .GritCargo-Footer-section {
+    padding-block: var(--space-80);
+  }
+  .GritCargo-Footer-left {
+    background-image: url("/images/backgrounds/section/gritcargo-footer-img1.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 43.75rem;
+  }
+  .GritCargo-Footer-right {
+    background-image: url("/images/backgrounds/section/gritcargo-footer-img2.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 43.75rem;
+  }
+
+  .CaseStudy-CTA {
+    margin-top: var(--space-48);
+    text-align: center;
+  }
+  :global(.CaseStudy-CTA .primary-btn__arrow) {
+    background: var(--grey) !important;
+  }
+  :global(.CaseStudy-CTA .primary-btn__arrow img) {
+    transform: rotate(85deg);
+  }
+</style>

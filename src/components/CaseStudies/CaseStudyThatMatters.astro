@@ -1,0 +1,574 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+import SectionTitle from "@/components/ui/SectionTitle.astro";
+
+type ChevronStyle = "dark" | "light";
+
+interface MatterItem {
+  tag: string;
+  text?: string;
+  image?: string;
+  imageAlt?: string;
+  video?: string;
+  backgroundColor?: string;
+  textColor?: string;
+  mediaPadding?: string;
+}
+
+interface Props {
+  title?: string;
+  statement?: string;
+  items: MatterItem[];
+  defaultOpen?: number;
+  backgroundColor?: string;
+  textColor?: string;
+  chevron?: ChevronStyle;
+  mediaPadding?: string;
+  class?: string;
+}
+
+const {
+  title,
+  statement,
+  items = [],
+  defaultOpen = 1,
+  backgroundColor = "var(--white)",
+  textColor = "var(--navy)",
+  chevron = "dark",
+  mediaPadding = "var(--space-24) var(--space-24) 0",
+  class: customClass = "",
+} = Astro.props;
+
+const VIDEO_EXT_RE = /\.(mp4|webm|ogg|mov)(\?.*)?$/i;
+
+function normalizeAssetUrl(src?: string): string | undefined {
+  if (!src) return undefined;
+
+  return src.replace(/^public\//, "/");
+}
+
+function isVideoSrc(src?: string): boolean {
+  return Boolean(src && VIDEO_EXT_RE.test(src));
+}
+
+const activeItemNumber = items.some((_, index) => index + 1 === defaultOpen)
+  ? defaultOpen
+  : items.length > 0
+    ? 1
+    : 0;
+
+const resolvedItems = items.map((item, index) => {
+  const image = normalizeAssetUrl(item.image);
+  const explicitVideo = normalizeAssetUrl(item.video);
+
+  const video = explicitVideo ?? (isVideoSrc(image) ? image : undefined);
+
+  const resolvedImage = explicitVideo ? image : video ? undefined : image;
+
+  return {
+    ...item,
+    number: index + 1,
+    image: resolvedImage,
+    video,
+    isOpen: index + 1 === activeItemNumber,
+  };
+});
+---
+
+<section
+  class:list={["ThatMattered", customClass]}
+  style={`
+    --thatmattered-bg: ${backgroundColor};
+    --thatmattered-text-color: ${textColor};
+    --thatmattered-media-padding: ${mediaPadding};
+  `}
+>
+  <Container class="ThatMattered__container">
+    <Columns
+      layout="50-50"
+      gap="var(--space-40)"
+      align="stretch"
+      mobileStack={true}
+      class="ThatMattered__columns"
+    >
+      <div class="ThatMattered__left">
+        {title && (
+          <div class="ThatMattered__title">
+            <SectionTitle
+              title={title}
+              fontSize="var(--font-size-24)"
+              mobileFontSize="var(--font-size-20)"
+              color="var(--thatmattered-text-color)"
+              textTransform="uppercase"
+            />
+          </div>
+        )}
+
+        {statement && <p class="ThatMattered__statement">{statement}</p>}
+      </div>
+
+      <div class="ThatMattered__right">
+        <div class="ThatMattered__accordion" data-thatmattered-accordion>
+          {resolvedItems.map((item) => (
+            <div
+              class:list={["ThatMattered__item", { "is-open": item.isOpen }]}
+              data-accordion-item
+              style={`
+                --item-bg: ${item.backgroundColor ?? "var(--white)"};
+                --item-color: ${item.textColor ?? "var(--navy)"};
+              `}
+            >
+              <div class="ThatMattered__item-inner">
+                <button
+                  type="button"
+                  class="ThatMattered__top"
+                  aria-expanded={item.isOpen ? "true" : "false"}
+                  aria-controls={`ThatMattered-panel-${item.number}`}
+                  data-accordion-trigger
+                >
+                  <span class="ThatMattered__header">
+                    <span class="ThatMattered__header-left">
+                      <span class="ThatMattered__badge">{item.number}</span>
+
+                      <span class="ThatMattered__pill">{item.tag}</span>
+                    </span>
+
+                    <span class="ThatMattered__chevron" aria-hidden="true">
+                      <img
+                        src={
+                          chevron === "light"
+                            ? "/icons/chevron-down-light.svg"
+                            : "/icons/chevron-down.svg"
+                        }
+                        alt=""
+                      />
+                    </span>
+                  </span>
+
+                  {item.text && (
+                    <span class="ThatMattered__text-collapse">
+                      <span class="ThatMattered__text-inner">
+                        <span class="ThatMattered__text">{item.text}</span>
+                      </span>
+                    </span>
+                  )}
+                </button>
+
+                {(item.video || item.image) && (
+                  <div
+                    class="ThatMattered__panel"
+                    id={`ThatMattered-panel-${item.number}`}
+                    data-accordion-panel
+                  >
+                    <div class="ThatMattered__panel-inner">
+                      <div
+                        class="ThatMattered__media"
+                        style={`--thatmattered-media-padding: ${item.mediaPadding ?? mediaPadding}`}
+                      >
+                        {item.video ? (
+                          <video
+                            src={item.video}
+                            poster={item.image}
+                            class="ThatMattered__video"
+                            autoplay={item.isOpen}
+                            loop
+                            muted
+                            playsinline
+                            data-accordion-video
+                          />
+                        ) : item.image ? (
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt ?? ""}
+                            class="ThatMattered__img"
+                            loading="lazy"
+                          />
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Columns>
+  </Container>
+</section>
+
+<style>
+  section.ThatMattered {
+    --thatmattered-duration: var(--transition-duration-standard);
+    --thatmattered-ease: var(--transition-easing);
+    --thatmattered-open-height: 31.25rem;
+
+    padding-block: var(--space-80);
+    background-color: var(--thatmattered-bg);
+  }
+
+  .ThatMattered__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .ThatMattered__statement {
+    font-size: var(--font-size-36);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.2;
+    letter-spacing: -0.045rem;
+    color: var(--thatmattered-text-color);
+    max-width: 33.312rem;
+  }
+
+  .ThatMattered__right {
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+  }
+
+  .ThatMattered__accordion {
+    width: 100%;
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ThatMattered__accordion.is-measuring,
+  .ThatMattered__accordion.is-measuring * {
+    transition: none !important;
+  }
+
+  .ThatMattered__item {
+    background-color: var(--item-bg);
+    color: var(--item-color);
+    flex: 0 0 auto;
+    overflow: hidden;
+    --closed-h-fallback: calc(var(--space-24) * 2 + 1.6rem);
+    height: var(--thatmattered-closed-h, var(--closed-h-fallback));
+    transition:
+      background-color var(--thatmattered-duration) ease,
+      height var(--thatmattered-duration) var(--thatmattered-ease);
+  }
+
+  .ThatMattered__item.is-open {
+    height: var(--thatmattered-open-height);
+  }
+
+  .ThatMattered__item-inner {
+    height: var(--thatmattered-open-height);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ThatMattered__top {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    margin-bottom: 0;
+    gap: var(--space-20);
+    align-items: start;
+    flex-shrink: 0;
+    padding: var(--space-24);
+  }
+
+  .ThatMattered__header {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .ThatMattered__header-left {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .ThatMattered__badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--border-radius-large);
+    background-color: var(--white);
+    color: var(--navy);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ThatMattered__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-4) var(--space-16);
+    border-radius: var(--border-radius-xxlarge);
+    border: 1px solid var(--thatmattered-text-color);
+    color: var(--thatmattered-text-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .ThatMattered__chevron {
+    width: 1.875rem;
+    height: 1.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform var(--thatmattered-duration) ease;
+  }
+
+  .ThatMattered__item.is-open .ThatMattered__chevron {
+    display: none;
+  }
+  .ThatMattered__chevron img {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ThatMattered__item:not(.is-open) .ThatMattered__header {
+    grid-column: 1 / -1;
+  }
+
+  .ThatMattered__text-collapse {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ThatMattered__text,
+  .ThatMattered__media {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity var(--thatmattered-duration) var(--thatmattered-ease),
+      transform var(--thatmattered-duration) var(--thatmattered-ease);
+  }
+
+  .ThatMattered__item.is-open .ThatMattered__text,
+  .ThatMattered__item.is-open .ThatMattered__media {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  section.ThatMattered .ThatMattered__text {
+    display: block;
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--thatmattered-text-color);
+  }
+
+  .ThatMattered__panel,
+  .ThatMattered__panel-inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ThatMattered__media {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding: var(--thatmattered-media-padding);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .ThatMattered__img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    display: block;
+  }
+  .ThatMattered__video {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 960px) {
+    .ThatMattered__top {
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+    }
+
+    .ThatMattered__text-collapse {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .ThatMattered__img,
+    .ThatMatterd__video {
+      width: auto;
+      height: auto;
+    }
+  }
+
+  @media screen and (max-width: 800px) {
+    section.ThatMattered {
+      padding: 3.5rem 0 5rem;
+    }
+
+    :global(.ThatMattered__columns) {
+      display: flex !important;
+      flex-direction: column;
+      gap: 0 !important;
+    }
+
+    .ThatMattered__left,
+    .ThatMattered__right {
+      display: contents;
+    }
+
+    .ThatMattered__title {
+      order: 1;
+      margin-bottom: var(--space-32);
+    }
+
+    .ThatMattered__accordion {
+      order: 2;
+      margin-bottom: var(--space-32);
+    }
+
+    section.ThatMattered p.ThatMattered__statement {
+      order: 3;
+      font-size: var(--font-size-24);
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .ThatMattered__top {
+      padding: var(--space-16);
+    }
+
+    .ThatMattered__item {
+      --closed-h-fallback: calc(var(--space-16) * 2 + 1.6rem);
+    }
+
+    .ThatMattered__media {
+      padding: var(--space-12) var(--space-16) 0;
+    }
+  }
+</style>
+
+<script>
+  function measureClosedHeights(accordion: HTMLElement, items: HTMLElement[]) {
+    const openItem = items.find((item) => item.classList.contains("is-open"));
+
+    accordion.classList.add("is-measuring");
+    items.forEach((item) => item.classList.remove("is-open"));
+
+    items.forEach((item) => {
+      const button = item.querySelector<HTMLElement>(".ThatMattered__top");
+      const header = item.querySelector<HTMLElement>(".ThatMattered__header");
+      if (!button || !header) return;
+
+      const style = getComputedStyle(button);
+      const height =
+        header.offsetHeight +
+        parseFloat(style.paddingTop) +
+        parseFloat(style.paddingBottom);
+
+      item.style.setProperty(
+        "--thatmattered-closed-h",
+        `${Math.ceil(height)}px`,
+      );
+    });
+
+    openItem?.classList.add("is-open");
+    void accordion.offsetHeight; // flush styles before re-enabling transitions
+    accordion.classList.remove("is-measuring");
+  }
+
+  function initThatMatteredAccordions() {
+    const accordions = document.querySelectorAll<HTMLElement>(
+      "[data-thatmattered-accordion]",
+    );
+
+    accordions.forEach((accordion) => {
+      if (accordion.dataset.initialized === "true") return;
+
+      accordion.dataset.initialized = "true";
+
+      const items = Array.from(
+        accordion.querySelectorAll<HTMLElement>("[data-accordion-item]"),
+      );
+
+      const measure = () => measureClosedHeights(accordion, items);
+
+      measure();
+      document.fonts?.ready.then(measure);
+
+      let lastWidth = accordion.offsetWidth;
+      let frame = 0;
+      new ResizeObserver(() => {
+        const width = accordion.offsetWidth;
+        if (width === lastWidth) return;
+        lastWidth = width;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(measure);
+      }).observe(accordion);
+
+      items.forEach((item) => {
+        const trigger = item.querySelector<HTMLButtonElement>(
+          "[data-accordion-trigger]",
+        );
+
+        if (!trigger) return;
+
+        trigger.addEventListener("click", () => {
+          if (item.classList.contains("is-open")) return;
+
+          items.forEach((other) => {
+            const isTarget = other === item;
+
+            other.classList.toggle("is-open", isTarget);
+
+            const button = other.querySelector<HTMLButtonElement>(
+              "[data-accordion-trigger]",
+            );
+
+            if (button) {
+              button.setAttribute("aria-expanded", isTarget ? "true" : "false");
+            }
+
+            const video = other.querySelector<HTMLVideoElement>(
+              "[data-accordion-video]",
+            );
+
+            if (video) {
+              if (isTarget) {
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            }
+          });
+        });
+      });
+    });
+  }
+
+  initThatMatteredAccordions();
+
+  document.addEventListener("astro:after-swap", initThatMatteredAccordions);
+</script>

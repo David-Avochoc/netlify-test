@@ -1,0 +1,115 @@
+---
+import Container from "@/components/global/Container.astro";
+
+interface Props {
+  title: string;
+  tags?: string[];
+  tagBackground?: string;
+  background?: string;
+  textColor?: string;
+  lineColor?: string;
+  class?: string;
+}
+
+const {
+  title,
+  tags = [],
+  tagBackground = "var(--grey)",
+  background = "var(--white)",
+  textColor = "var(--navy)",
+  lineColor = "var(--navy)",
+  class: customClass = "",
+} = Astro.props;
+---
+
+<section
+  class:list={["CaseHead", customClass]}
+  style={`
+    --casehead-bg: ${background};
+    --casehead-tag-bg: ${tagBackground};
+    --casehead-color: ${textColor};
+    --casehead-line-color: ${lineColor};
+  `}
+>
+  <Container class="CaseHead__container">
+    <div class="CaseHead__inner">
+      <h1 class="CaseHead__title">
+        <slot name="title">{title}</slot>
+      </h1>
+
+      {tags.length > 0 && (
+        <ul class="CaseHead__tags" aria-label="Categories">
+          {tags.map((tag) => (
+            <li class="CaseHead__tag">
+              <span class="CaseHead__tag-dot" aria-hidden="true"></span>
+              <span>{tag}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <hr class="CaseHead__line" />
+  </Container>
+</section>
+
+<style>
+  section.CaseHead {
+    background-color: var(--casehead-bg);
+  }
+  .CaseHead__inner {
+    padding-block: var(--space-64);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+  .CaseHead__title {
+    font-size: var(--font-size-60);
+    font-weight: var(--font-weight-semibold);
+    color: var(--casehead-color);
+    line-height: 1.2;
+    letter-spacing: -0.075rem;
+    max-width: 54.062rem;
+  }
+  .CaseHead__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    list-style: none;
+  }
+  .CaseHead__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--casehead-color);
+    background-color: var(--casehead-tag-bg);
+    border-radius: var(--border-radius-xsmall);
+    padding: var(--space-4) var(--space-8);
+    text-transform: uppercase;
+  }
+  .CaseHead__tag-dot {
+    display: inline-block;
+    width: 0.25rem;
+    height: 0.25rem;
+    background-color: var(--casehead-color);
+    border-radius: 50%;
+  }
+  .CaseHead__line {
+    border: 0;
+    border-top: 1px solid var(--casehead-line-color);
+  }
+
+  @media screen and (max-width: 799px) {
+    .CaseHead__title {
+      font-size: var(--font-size-48);
+      font-weight: var(--font-weight-semibold);
+      color: var(--casehead-color);
+      line-height: 1.2;
+      letter-spacing: -0.06rem;
+    }
+  }
+</style>

@@ -1,0 +1,85 @@
+<section class="grit-hero-wrapper">
+  <div class="grit-hero-wrapper__inner">
+    <img
+      class="grit-hero-wrapper__title"
+      src="/images/logos/GRITCARGO.svg"
+      alt="GritCargo"
+    />
+    <p class="grit-hero-wrapper__description">
+      GritCargo, Logistics and cargo visibility, early-stage.
+    </p>
+  </div>
+</section>
+<style>
+  .grit-hero-wrapper {
+    container-type: inline-size;
+    width: 100%;
+    background: var(--lime)
+      url("/images/backgrounds/hero/GritCargo-Background.jpg") center / cover
+      no-repeat;
+    color: var(--black);
+  }
+
+  .grit-hero-wrapper .grit-hero-wrapper__inner {
+    display: grid;
+    grid-template-columns: 21.5% 47.5% 31%;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    padding: 0;
+    background: url("/images/backgrounds/hero/GritCargo-Demo.webp") bottom
+      center / 100% auto no-repeat;
+  }
+
+  .grit-hero-wrapper .grit-hero-wrapper__title,
+  .grit-hero-wrapper .grit-hero-wrapper__description {
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .grit-hero-wrapper .grit-hero-wrapper__title {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    max-width: 19rem;
+    height: auto;
+    margin: 0;
+    padding: 0 0 0 6.5cqw;
+  }
+
+  .grit-hero-wrapper .grit-hero-wrapper__description {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0 6.5cqw 0 2.2cqw;
+    font-size: var(--font-size-24);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  @media (max-width: 56.25rem) {
+    .grit-hero-wrapper .grit-hero-wrapper__inner {
+      display: block;
+      aspect-ratio: auto;
+      padding: 7.5rem 1.5rem 62%;
+      background-size: 140% auto;
+      text-align: center;
+    }
+
+    .grit-hero-wrapper .grit-hero-wrapper__title {
+      margin: auto;
+    }
+
+    .grit-hero-wrapper .grit-hero-wrapper__description {
+      max-width: 26rem;
+      margin: 0.75rem auto 0;
+      padding: 0;
+      font-size: var(--font-size-24);
+    }
+  }
+</style>

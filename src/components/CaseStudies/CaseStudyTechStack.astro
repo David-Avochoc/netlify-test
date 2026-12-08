@@ -1,0 +1,246 @@
+---
+import Container from "@/components/global/Container.astro";
+
+type LogoItem = string | { src: string; alt?: string };
+
+type LayoutOption =
+  | 1
+  | 2
+  | 3
+  | 4
+  | "1"
+  | "2"
+  | "3"
+  | "4"
+  | "layout-1"
+  | "layout-2"
+  | "layout-3"
+  | "layout-4"
+  | "layout1"
+  | "layout2"
+  | "layout3"
+  | "layout4";
+
+interface Props {
+  title?: string;
+  layout?: LayoutOption;
+  logos?: LogoItem[];
+  backgroundColor?: string;
+  blockColor?: string;
+  titleColor?: string;
+  class?: string;
+}
+
+const {
+  title = "BUILT WITH",
+  layout = 1,
+  logos = [],
+  backgroundColor,
+  blockColor,
+  titleColor,
+  class: customClass = "",
+} = Astro.props;
+
+const rawLayout = String(layout).replace(/[^1-4]/g, "");
+
+const normalizedLayout: "1" | "2" | "3" | "4" =
+  rawLayout === "2" || rawLayout === "3" || rawLayout === "4" ? rawLayout : "1";
+
+const layoutDefaults: Record<
+  "1" | "2" | "3" | "4",
+  { bg: string; block: string; title: string }
+> = {
+  "1": {
+    bg: "var(--white)",
+    block: "var(--lime)",
+    title: "var(--navy)",
+  },
+  "2": {
+    bg: "var(--black)",
+    block: "#1A1A1A",
+    title: "var(--white)",
+  },
+  "3": {
+    bg: "var(--white)",
+    block: "#F5A800",
+    title: "var(--navy)",
+  },
+  "4": {
+    bg: "var(--white)",
+    block: "#1A75BA",
+    title: "var(--navy)",
+  },
+};
+
+const activeDefaults = layoutDefaults[normalizedLayout];
+
+const sectionBg = backgroundColor ?? activeDefaults.bg;
+const itemBlockBg = blockColor ?? activeDefaults.block;
+const headingColor = titleColor ?? activeDefaults.title;
+
+const normalizedLogos = logos.map((logo, index) =>
+  typeof logo === "string"
+    ? { src: logo, alt: `Technology logo ${index + 1}` }
+    : {
+        src: logo.src,
+        alt: logo.alt ?? `Technology logo ${index + 1}`,
+      },
+);
+---
+
+<section
+  class:list={[
+    "BuiltWith",
+    `BuiltWith--layout-${normalizedLayout}`,
+    customClass,
+  ]}
+  style={`
+    --builtwith-bg: ${sectionBg};
+    --builtwith-block-bg: ${itemBlockBg};
+    --builtwith-title-color: ${headingColor};
+  `}
+>
+  <Container class="BuiltWith__container">
+    {title && <h2 class="BuiltWith__title">{title}</h2>}
+
+    <div class="BuiltWith__grid">
+      <slot>
+        {normalizedLogos.map((logo) => (
+          <div class="BuiltWith__block">
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              class="BuiltWith__logo"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </slot>
+    </div>
+  </Container>
+</section>
+
+<style>
+  section.BuiltWith {
+    width: 100%;
+    overflow-x: clip;
+    background-color: var(--builtwith-bg);
+    padding: var(--space-80) 0;
+  }
+
+  section.BuiltWith h2.BuiltWith__title {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--builtwith-title-color);
+    margin: 0 0 var(--space-64) 0;
+  }
+
+  .BuiltWith__grid {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .BuiltWith__block {
+    background-color: var(--builtwith-block-bg);
+    min-height: 11.25rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: var(--space-24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .BuiltWith__logo {
+    width: 100%;
+    max-width: 12.5rem;
+    height: var(--space-100);
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Layout 1: 4 top / remaining blocks follow */
+  .BuiltWith--layout-1 .BuiltWith__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .BuiltWith--layout-1 .BuiltWith__grid > :nth-child(5),
+  .BuiltWith--layout-1 .BuiltWith__grid > :nth-child(6) {
+    grid-column: span 2;
+  }
+
+  /* Layout 2: 2 top / 3 bottom */
+  .BuiltWith--layout-2 .BuiltWith__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .BuiltWith--layout-2 .BuiltWith__grid > :nth-child(1),
+  .BuiltWith--layout-2 .BuiltWith__grid > :nth-child(2) {
+    grid-column: span 3;
+  }
+
+  .BuiltWith--layout-2 .BuiltWith__grid > :nth-child(3),
+  .BuiltWith--layout-2 .BuiltWith__grid > :nth-child(4),
+  .BuiltWith--layout-2 .BuiltWith__grid > :nth-child(5) {
+    grid-column: span 2;
+  }
+
+  /* Layout 3: 5 top / 2 bottom */
+  .BuiltWith--layout-3 .BuiltWith__grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .BuiltWith--layout-3 .BuiltWith__grid > :nth-child(-n + 5) {
+    grid-column: span 2;
+  }
+
+  .BuiltWith--layout-3 .BuiltWith__grid > :nth-child(6),
+  .BuiltWith--layout-3 .BuiltWith__grid > :nth-child(7) {
+    grid-column: span 5;
+  }
+
+  /* Layout 4: 4 top / 2 bottom */
+  .BuiltWith--layout-4 .BuiltWith__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .BuiltWith--layout-4 .BuiltWith__grid > :nth-child(5),
+  .BuiltWith--layout-4 .BuiltWith__grid > :nth-child(6) {
+    grid-column: span 2;
+  }
+
+  @media screen and (max-width: 800px) {
+    section.BuiltWith {
+      padding: var(--space-56) 0;
+    }
+
+    section.BuiltWith[class*="BuiltWith--layout-"] .BuiltWith__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section.BuiltWith[class*="BuiltWith--layout-"] .BuiltWith__grid > * {
+      grid-column: span 1;
+    }
+
+    section.BuiltWith[class*="BuiltWith--layout-"]
+      .BuiltWith__grid
+      > :last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .BuiltWith__block {
+      min-height: 7.5rem;
+      padding: var(--space-20);
+    }
+
+    .BuiltWith__logo {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: var(--space-34);
+    }
+  }
+</style>

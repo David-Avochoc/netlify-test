@@ -20,7 +20,7 @@ const logoCarousel = [
   {
     name: "Spotify",
     logo: "/images/logos/LogoCards/Spotify-logo-card.svg",
-    href: "/work/spotify",
+    href: "/work/spotifymom",
     hasCaseStudy: true,
   },
   {
@@ -44,8 +44,8 @@ const logoCarousel = [
   {
     name: "BTCorp",
     logo: "/images/logos/LogoCards/BTCORP-logo-card.svg",
-    href: "",
-    hasCaseStudy: false,
+    href: "/work/btcorp/",
+    hasCaseStudy: true,
   },
 ];
 

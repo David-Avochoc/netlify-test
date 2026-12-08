@@ -1,0 +1,803 @@
+---
+import Container from "@/components/global/Container.astro";
+import Columns from "@/components/global/Columns.astro";
+
+type ChatLayout =
+  "1" | "2" | "3" | "layout-1" | "layout-2" | "layout-3" | 1 | 2 | 3;
+
+interface ChatMessage {
+  text: string;
+  type?: "received" | "sent";
+}
+
+interface Props {
+  layout?: ChatLayout;
+  title?: string;
+  message1?: string;
+  message2?: string;
+  message3?: string;
+  messages?: ChatMessage[];
+  clientName?: string;
+  clientRole?: string;
+
+  // Logos
+  logoSrc?: string;
+  logoAlt?: string;
+  secondaryLogoSrc?: string;
+  secondaryLogoAlt?: string;
+
+  // Section and chat window
+  backgroundColor?: string;
+  titleColor?: string;
+  chatWindowColor?: string;
+
+  // Message bubbles
+  sentBubbleColor?: string;
+  sentTextColor?: string;
+  receivedBubbleColor?: string;
+  receivedTextColor?: string;
+
+  // Avatar
+  avatarBackgroundColor?: string;
+  avatarIconColor?: string;
+
+  // Animation
+  loop?: boolean;
+
+  class?: string;
+}
+
+const {
+  layout = "layout-1",
+  title = "WORDS FROM CLIENT",
+  message1,
+  message2,
+  message3,
+  messages,
+  clientName = "Client name",
+  clientRole = "CTO, Client Name",
+  logoSrc = "",
+  logoAlt = "Client logo",
+  secondaryLogoSrc = "",
+  secondaryLogoAlt = "Partner logo",
+  backgroundColor,
+  titleColor,
+  chatWindowColor = "var(--white)",
+  sentBubbleColor = "var(--green)",
+  sentTextColor = "var(--navy)",
+  receivedBubbleColor = "var(--grey-200)",
+  receivedTextColor = "var(--navy)",
+  avatarBackgroundColor = "var(--lime)",
+  avatarIconColor = "var(--navy)",
+  loop = true,
+  class: customClass = "",
+} = Astro.props;
+
+const layoutValue = String(layout).replace(/^layout-/, "");
+
+const normalizedLayout: "1" | "2" | "3" =
+  layoutValue === "2" || layoutValue === "3" ? layoutValue : "1";
+
+const isTwoLogoLayout = normalizedLayout === "2";
+
+const layoutConfig: Record<
+  "1" | "2" | "3",
+  {
+    sectionBg: string;
+    titleColor: string;
+  }
+> = {
+  "1": {
+    sectionBg: "var(--grey)",
+    titleColor: "var(--navy)",
+  },
+  "2": {
+    sectionBg: "var(--grey)",
+    titleColor: "var(--navy)",
+  },
+  "3": {
+    sectionBg: "var(--black)",
+    titleColor: "var(--white)",
+  },
+};
+
+const activeConfig = layoutConfig[normalizedLayout];
+
+const resolvedSectionBg = backgroundColor ?? activeConfig.sectionBg;
+const resolvedTitleColor = titleColor ?? activeConfig.titleColor;
+
+const propMessages: ChatMessage[] = [];
+
+if (message1) {
+  propMessages.push({ text: message1, type: "received" });
+}
+
+if (message2) {
+  propMessages.push({ text: message2, type: "received" });
+}
+
+if (message3) {
+  propMessages.push({ text: message3, type: "sent" });
+}
+
+const defaultMessages: ChatMessage[] = [
+  {
+    text: "At Client, and for me personally, we have the pleasure of working with an exceptional team at AvoChoc.",
+    type: "received",
+  },
+  {
+    text: "Their developers and managers are trustworthy and extremely competent. They take extra care to ensure that what they deliver is of the highest quality.",
+    type: "received",
+  },
+  {
+    text: "Client, as a strategic partner, has played an essential role in enabling our business, always being proactive and focused on execution.",
+    type: "sent",
+  },
+];
+
+const resolvedMessages =
+  messages && messages.length > 0
+    ? messages
+    : propMessages.length > 0
+      ? propMessages
+      : defaultMessages;
+---
+
+<section
+  class:list={[
+    "chat-section",
+    `chat-layout-${normalizedLayout}`,
+    { "chat-section--two-logos": isTwoLogoLayout },
+    customClass,
+  ]}
+  style={`
+    --chat-section-bg: ${resolvedSectionBg};
+    --chat-title-color: ${resolvedTitleColor};
+    --chat-window-color: ${chatWindowColor};
+    --chat-sent-bubble-color: ${sentBubbleColor};
+    --chat-sent-text-color: ${sentTextColor};
+    --chat-received-bubble-color: ${receivedBubbleColor};
+    --chat-received-text-color: ${receivedTextColor};
+    --chat-avatar-background: ${avatarBackgroundColor};
+    --chat-avatar-icon: ${avatarIconColor};
+  `}
+  data-chat-loop={String(loop)}
+>
+  <Container>
+    <Columns
+      layout="50-50"
+      gap="var(--space-100)"
+      align="stretch"
+      class="chat-columns"
+    >
+      <div class="chat-left">
+        <h2 class="chat-title">{title}</h2>
+
+        <div class="chat-logos">
+          <div class="chat-logo-wrapper">
+            <slot name="logo">
+              {logoSrc && (
+                <img
+                  src={logoSrc}
+                  alt={logoAlt}
+                  class="chat-logo"
+                  loading="lazy"
+                />
+              )}
+            </slot>
+          </div>
+
+          {isTwoLogoLayout && (
+            <div class="chat-logo-wrapper chat-logo-wrapper--secondary">
+              <slot name="secondary-logo">
+                {secondaryLogoSrc && (
+                  <img
+                    src={secondaryLogoSrc}
+                    alt={secondaryLogoAlt}
+                    class="chat-logo"
+                    loading="lazy"
+                  />
+                )}
+              </slot>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="chat-right">
+        <div class="chat-board">
+          <div class="chat-thread">
+            {resolvedMessages.map((msg) =>
+              msg.type === "sent" ? (
+                <div class="chat-sent-wrapper chat-item">
+                  <div class="chat-message chat-sent">
+                    <p>{msg.text}</p>
+                  </div>
+
+                  <div class="chat-avatar" aria-hidden="true">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <circle cx="12" cy="8" r="4.5" />
+                      <path d="M4.5 20.5c0-4.142 3.358-7.5 7.5-7.5s7.5 3.358 7.5 7.5" />
+                    </svg>
+                  </div>
+                </div>
+              ) : (
+                <div class="chat-message chat-received chat-item">
+                  <p>{msg.text}</p>
+                </div>
+              ),
+            )}
+
+            <div class="chat-typing chat-typing--received" aria-hidden="true">
+              <span class="chat-typing__dot"></span>
+              <span class="chat-typing__dot"></span>
+              <span class="chat-typing__dot"></span>
+            </div>
+
+            <div class="chat-attribution">
+              <span class="chat-name">{clientName}</span>
+              <span class="chat-divider">|</span>
+              <span class="chat-role">{clientRole}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Columns>
+  </Container>
+</section>
+
+<style>
+  section.chat-section {
+    background-color: var(--chat-section-bg);
+    padding-block: var(--space-80);
+    overflow: hidden;
+  }
+
+  .chat-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 42.75rem;
+  }
+
+  section.chat-section h2.chat-title {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    color: var(--chat-title-color);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .chat-logos {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: var(--space-32);
+    width: 100%;
+  }
+
+  .chat-logo-wrapper {
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+    max-width: 13.75rem;
+    max-height: 3.375rem;
+  }
+
+  .chat-section--two-logos .chat-logos {
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+
+  .chat-section--two-logos .chat-logo-wrapper {
+    flex: 0 1 45%;
+  }
+
+  .chat-logo,
+  .chat-logo-wrapper :global(svg),
+  .chat-logo-wrapper :global(img) {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left bottom;
+    display: block;
+  }
+
+  .chat-logo-wrapper--secondary {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .chat-logo-wrapper--secondary .chat-logo,
+  .chat-logo-wrapper--secondary :global(svg),
+  .chat-logo-wrapper--secondary :global(img) {
+    object-position: right bottom;
+  }
+
+  .chat-board {
+    background-color: var(--chat-window-color);
+    border-radius: var(--border-radius-med);
+    padding: var(--space-60);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 0.625rem 2.5rem rgba(0, 0, 0, 0.03);
+    min-height: 42.75rem;
+  }
+
+  .chat-thread {
+    width: 100%;
+    max-width: 28.5rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+
+  .chat-message {
+    padding: var(--space-12);
+    border-radius: 1rem;
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+
+  section.chat-section .chat-message p {
+    font-size: var(--font-size-18);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--chat-received-text-color);
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .chat-received {
+    width: calc(100% - 2.25rem);
+    background-color: var(--chat-received-bubble-color);
+    border-radius: 1rem;
+    transform-origin: bottom left;
+  }
+
+  .chat-sent-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    width: 100%;
+    transform-origin: bottom right;
+  }
+
+  .chat-sent {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--chat-sent-bubble-color);
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+    position: relative;
+  }
+
+  section.chat-section .chat-sent p {
+    color: var(--chat-sent-text-color);
+  }
+
+  .chat-sent::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: -0.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--chat-sent-bubble-color);
+    border-bottom-left-radius: 1rem;
+    z-index: 0;
+  }
+
+  .chat-sent::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: -0.625rem;
+    width: 0.625rem;
+    height: 1.25rem;
+    background-color: var(--chat-window-color);
+    border-bottom-left-radius: 0.625rem;
+    z-index: 1;
+  }
+
+  .chat-avatar {
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: var(--chat-avatar-background);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--chat-avatar-icon);
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .chat-avatar svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .chat-typing {
+    display: none;
+    align-items: center;
+    gap: 0.375rem;
+    padding: var(--space-16) var(--space-20);
+  }
+
+  .chat-typing--received {
+    align-self: flex-start;
+    background-color: var(--chat-received-bubble-color);
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    transform-origin: bottom left;
+  }
+
+  .chat-typing--sent {
+    align-self: flex-end;
+    background-color: var(--chat-sent-bubble-color);
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+    transform-origin: bottom right;
+  }
+
+  .chat-typing.is-typing {
+    display: inline-flex;
+  }
+
+  .chat-typing--received.is-typing {
+    animation: chat-bubble-in-left var(--transition-duration-fast) var(--transition-easing);
+      forwards;
+  }
+
+  .chat-typing--sent.is-typing {
+    animation: chat-bubble-in-right var(--transition-duration-fast) var(--transition-easing)
+      forwards;
+  }
+
+  .chat-typing__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--chat-received-text-color);
+    animation: chat-dot-bounce 1s infinite ease-in-out;
+  }
+
+  .chat-typing--sent .chat-typing__dot {
+    background-color: var(--chat-sent-text-color);
+  }
+
+  .chat-typing__dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .chat-typing__dot:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  .chat-attribution {
+    opacity: 0;
+    width: calc(100% - 2.25rem);
+    text-align: right;
+    margin-top: var(--space-8);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-14);
+    line-height: 1.4;
+    color: var(--navy);
+  }
+
+  .chat-attribution.is-visible {
+    animation: chat-bubble-in-left 0.45s var(--transition-easing)
+      forwards;
+  }
+
+  .chat-name {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .chat-divider {
+    color: var(--grey-400);
+    margin: 0 var(--space-4);
+  }
+
+  .chat-role {
+    font-weight: var(--font-weight-regular);
+    color: var(--grey-700);
+  }
+
+  /* Hide messages only when animation is active */
+
+  .chat-board.chat-animated .chat-item:not(.is-visible) {
+    display: none;
+  }
+
+  /* Keyframes */
+
+  @keyframes chat-dot-bounce {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+
+    30% {
+      transform: translateY(-0.3125rem);
+      opacity: 1;
+    }
+  }
+
+  @keyframes chat-bubble-in-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-1.25rem) scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes chat-bubble-in-right {
+    0% {
+      opacity: 0;
+      transform: translateX(1.25rem) scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-typing__dot {
+      animation: none;
+    }
+
+    .chat-typing--received.is-typing,
+    .chat-typing--sent.is-typing,
+    .chat-attribution.is-visible {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media screen and (max-width: 800px) {
+    :global(.columns.columns--stack.chat-columns) {
+        gap: var(--space-36);
+    }
+    .chat-logos {
+        display: none !important;
+    }
+    section.chat-section {
+      padding: var(--space-48) 0;
+    }
+
+    .chat-left {
+      min-height: auto;
+      gap: var(--space-32);
+    }
+
+    .chat-logo-wrapper {
+      display: none;
+    }
+
+
+    .chat-section--two-logos .chat-logos {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-16);
+    }
+
+    .chat-section--two-logos .chat-logo-wrapper {
+      display: flex;
+      flex: 0 1 45%;
+      max-width: 45%;
+    }
+
+    section.chat-section h2.chat-title {
+      font-size: var(--font-size-20);
+    }
+
+    .chat-board {
+      padding: var(--space-32) var(--space-20);
+      min-height: auto;
+    }
+  }
+</style>
+
+<script>
+  let cleanupChatAnimations: (() => void) | undefined;
+
+  function initChatAnimations() {
+    cleanupChatAnimations?.();
+    cleanupChatAnimations = undefined;
+
+    const boards = Array.from(
+      document.querySelectorAll<HTMLElement>(".chat-board"),
+    );
+
+    if (!boards.length) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion) {
+      boards.forEach((board) => {
+        board.querySelectorAll<HTMLElement>(".chat-item").forEach((item) => {
+          item.classList.add("is-visible");
+        });
+
+        board
+          .querySelector<HTMLElement>(".chat-attribution")
+          ?.classList.add("is-visible");
+      });
+
+      return;
+    }
+
+    const activeRuns = new Map<HTMLElement, AbortController>();
+
+    function resetBoard(board: HTMLElement) {
+      board.querySelectorAll<HTMLElement>(".chat-item").forEach((item) => {
+        item.classList.remove("is-visible");
+      });
+
+      board
+        .querySelector<HTMLElement>(".chat-typing")
+        ?.classList.remove(
+          "is-typing",
+          "chat-typing--sent",
+          "chat-typing--received",
+        );
+
+      board
+        .querySelector<HTMLElement>(".chat-attribution")
+        ?.classList.remove("is-visible");
+    }
+
+    function wait(ms: number, signal: AbortSignal): Promise<void> {
+      return new Promise((resolve) => {
+        if (signal.aborted) {
+          resolve();
+          return;
+        }
+
+        const finish = () => {
+          clearTimeout(timer);
+          signal.removeEventListener("abort", finish);
+          resolve();
+        };
+
+        const timer = window.setTimeout(finish, ms);
+        signal.addEventListener("abort", finish, { once: true });
+      });
+    }
+
+    async function playChatSequence(board: HTMLElement, signal: AbortSignal) {
+      const items = Array.from(
+        board.querySelectorAll<HTMLElement>(".chat-item"),
+      );
+
+      const typing = board.querySelector<HTMLElement>(".chat-typing");
+      const attribution = board.querySelector<HTMLElement>(".chat-attribution");
+
+      if (!items.length || !typing) {
+        items.forEach((item) => item.classList.add("is-visible"));
+        attribution?.classList.add("is-visible");
+        return;
+      }
+
+      const shouldLoop =
+        board.closest<HTMLElement>(".chat-section")?.dataset.chatLoop ===
+        "true";
+
+      do {
+        if (signal.aborted) return;
+
+        resetBoard(board);
+
+        for (const item of items) {
+          if (signal.aborted) return;
+
+          const isSentMessage = item.classList.contains("chat-sent-wrapper");
+
+          typing.classList.toggle("chat-typing--sent", isSentMessage);
+          typing.classList.toggle("chat-typing--received", !isSentMessage);
+
+          item.before(typing);
+          typing.classList.add("is-typing");
+
+          await wait(700, signal);
+
+          if (signal.aborted) return;
+
+          typing.classList.remove("is-typing");
+          item.classList.add("is-visible");
+
+          await wait(350, signal);
+        }
+
+        if (signal.aborted) return;
+
+        attribution?.classList.add("is-visible");
+
+        if (!shouldLoop) return;
+
+        await wait(2200, signal);
+      } while (!signal.aborted);
+    }
+
+    boards.forEach((board) => {
+      board.classList.add("chat-animated");
+      resetBoard(board);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const board = entry.target as HTMLElement;
+
+          if (entry.isIntersecting) {
+            if (activeRuns.has(board)) return;
+
+            const runController = new AbortController();
+            activeRuns.set(board, runController);
+
+            void playChatSequence(board, runController.signal).finally(() => {
+              if (activeRuns.get(board) === runController) {
+                activeRuns.delete(board);
+              }
+            });
+          } else {
+            const runController = activeRuns.get(board);
+
+            if (runController) {
+              runController.abort();
+              activeRuns.delete(board);
+              resetBoard(board);
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.25,
+        rootMargin: "0px 0px -40px 0px",
+      },
+    );
+
+    boards.forEach((board) => observer.observe(board));
+
+    cleanupChatAnimations = () => {
+      observer.disconnect();
+
+      activeRuns.forEach((runController) => runController.abort());
+      activeRuns.clear();
+
+      boards.forEach((board) => {
+        board.classList.remove("chat-animated");
+        resetBoard(board);
+      });
+    };
+  }
+
+  initChatAnimations();
+
+  document.addEventListener("astro:page-load", initChatAnimations);
+</script>

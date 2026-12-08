@@ -1,9 +1,10 @@
 export const hoverPreviewProjects = [
   "gritcargo",
-  "cvo",
   "elyvate",
-  "firedart",
-  "iteach",
+  "btcorp",
+  "time2read",
+  "spotifymom",
+  "wall-e",
 ];
 
 export const ourWorkSelection = {

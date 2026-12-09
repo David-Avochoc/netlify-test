@@ -63,9 +63,21 @@ const {
     },
   ],
   socialLinks = [
-    { platform: "linkedin", href: "#", label: "Follow us on LinkedIn" },
-    { platform: "instagram", href: "#", label: "Follow us on Instagram" },
-    { platform: "facebook", href: "#", label: "Follow us on Facebook" },
+    {
+      platform: "linkedin",
+      href: "https://www.linkedin.com/company/avochoc/",
+      label: "Follow us on LinkedIn",
+    },
+    {
+      platform: "instagram",
+      href: "https://www.instagram.com/avochoc/",
+      label: "Follow us on Instagram",
+    },
+    {
+      platform: "facebook",
+      href: "https://www.facebook.com/avocadochocolate/",
+      label: "Follow us on Facebook",
+    },
   ],
   backgroundColor = "var(--grey-200)",
   class: customClass = "",
@@ -79,6 +91,7 @@ const isVideoCard = (card: SocialCardItem) =>
 
 <section
   class:list={["socials", customClass]}
+  id="Socials"
   style={`--socials-bg: ${backgroundColor};`}
   data-socials
 >

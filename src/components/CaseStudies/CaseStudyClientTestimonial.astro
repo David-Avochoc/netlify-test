@@ -446,7 +446,7 @@ const resolvedMessages =
   }
 
   .chat-typing--sent {
-    align-self: flex-end;
+    align-self: flex-start;
     background-color: var(--chat-sent-bubble-color);
     border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
     transform-origin: bottom right;
@@ -457,13 +457,13 @@ const resolvedMessages =
   }
 
   .chat-typing--received.is-typing {
-    animation: chat-bubble-in-left var(--transition-duration-fast) var(--transition-easing);
-      forwards;
+    animation: chat-bubble-in-left var(--transition-duration-fast)
+      var(--transition-easing) forwards;
   }
 
   .chat-typing--sent.is-typing {
-    animation: chat-bubble-in-right var(--transition-duration-fast) var(--transition-easing)
-      forwards;
+    animation: chat-bubble-in-right var(--transition-duration-fast)
+      var(--transition-easing) forwards;
   }
 
   .chat-typing__dot {
@@ -498,8 +498,7 @@ const resolvedMessages =
   }
 
   .chat-attribution.is-visible {
-    animation: chat-bubble-in-left 0.45s var(--transition-easing)
-      forwards;
+    animation: chat-bubble-in-left 0.45s var(--transition-easing) forwards;
   }
 
   .chat-name {
@@ -578,10 +577,10 @@ const resolvedMessages =
 
   @media screen and (max-width: 800px) {
     :global(.columns.columns--stack.chat-columns) {
-        gap: var(--space-36);
+      gap: var(--space-36);
     }
     .chat-logos {
-        display: none !important;
+      display: none !important;
     }
     section.chat-section {
       padding: var(--space-48) 0;
@@ -595,7 +594,6 @@ const resolvedMessages =
     .chat-logo-wrapper {
       display: none;
     }
-
 
     .chat-section--two-logos .chat-logos {
       display: flex;

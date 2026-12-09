@@ -8,7 +8,6 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
 ---
 
 <section class="hero-wrapper" data-hero-reel>
-  <!-- Full-hero background reel (muted), revealed while hovering the card -->
   <video
     class="bg-video"
     muted
@@ -69,6 +68,7 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
               text="START THE CONVERSATION"
               background="var(--white)"
               textColor="var(--navy)"
+              panelOpen="contact-panel"
             />
           </div>
         </div>
@@ -76,7 +76,6 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
     </Container>
   </div>
 
-  <!-- Showreel lightbox (with sound) -->
   <dialog class="reel-modal" aria-label="Showreel">
     <button type="button" class="reel-modal__close" aria-label="Close showreel">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -99,21 +98,20 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
 
 <style>
   .hero-wrapper {
-    position: relative; /* keeps the full-hero video inside the hero */
+    position: relative;
     width: 100%;
     min-height: 100vh;
     background-image: url("/images/backgrounds/hero/hero_image2.webp");
-    background-color: #2b6b77; /* shows while the image loads */
+    background-color: #2b6b77;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden; /* clips the video's hover zoom */
+    overflow: hidden;
   }
 
-  /* ---------- Background reel ---------- */
   .bg-video,
   .bg-overlay {
     position: absolute;
@@ -154,7 +152,6 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
     padding: 120px 0;
   }
 
-  /* ---------- Card + "Play / Reel" labels ---------- */
   .interactive-column {
     display: flex;
     justify-content: center;
@@ -237,7 +234,6 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
     transform: translate(0, -50%);
   }
 
-  /* ---------- Text column ---------- */
   .text-column {
     transition: opacity 0.4s ease;
     display: flex;
@@ -269,7 +265,6 @@ const videoMp4 = "/videos/AvoShowReel.mp4";
     flex-wrap: wrap;
   }
 
-  /* ---------- Showreel modal ---------- */
   .reel-modal {
     width: 100vw;
     height: 100vh;

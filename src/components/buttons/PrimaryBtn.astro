@@ -33,9 +33,7 @@ const Tag = href ? "a" : "button";
     {text}
   </span>
 
-  <span class="primary-btn__label">
-    {text}
-  </span>
+  <span class="primary-btn__label">{text}</span>
 
   <span class="primary-btn__arrow" aria-hidden="true">
     <img src="/icons/arrow-up-right-drk.svg" alt="" />
@@ -127,12 +125,14 @@ const Tag = href ? "a" : "button";
   .primary-btn__arrow.is-returning {
     z-index: 3;
   }
- @media only screen and (max-width: 799px) {
- .primary-btn {
-    --button-height: calc(var(--font-size-20) + (2 * var(--std-btn-padding-y)));
-    height: var(--button-height);
+  @media only screen and (max-width: 799px) {
+    .primary-btn {
+      --button-height: calc(
+        var(--font-size-20) + (2 * var(--std-btn-padding-y))
+      );
+      height: var(--button-height);
+    }
   }
-}
 </style>
 
 <script>

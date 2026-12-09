@@ -6,87 +6,93 @@ const sections = [
   {
     id: "custom-software",
     title: "CUSTOM SOFTWARE DEVELOPMENT",
-    headline: "Enterprise-grade software designed around how your business actually operates, not how we wish it did.",
+    headline:
+      "Enterprise-grade software designed around how your business actually operates, not how we wish it did.",
     subheadline: "We map constraints before we write a line of code.",
     content: [
       "Off-the-shelf doesn't work for organizations with a lot to protect. It never did. Your systems carry years of decisions, workarounds, and dependencies. A generic platform was never built for that.",
       "Software that ignores this reality doesn't modernize your operations. It adds to the problem.",
       "We start by mapping how your systems actually behave. Where the dependencies sit. What your operations rely on. Only then do we design a solution. And we design it around what your environment can support.",
-      "The result is software that holds up. Not only on launch day, but under real users, real volume, and real pressure."
+      "The result is software that holds up. Not only on launch day, but under real users, real volume, and real pressure.",
     ],
     listTitle: "WHAT THIS LOOKS LIKE IN PRACTICE",
     listItems: [
       "Bespoke application development for enterprise and mid-market",
       "Systems designed around operational constraints, not against them",
-      "Architecture built for longevity, not just the current requirements"
+      "Architecture built for longevity, not just the current requirements",
     ],
     ctaText: "START A CONVERSATION",
     ctaLink: "#",
-    image: "images/backgrounds/cards/AvoSoftwareDev.webp" 
+    image: "/images/backgrounds/cards/AvoSoftwareDev.webp",
   },
   {
     id: "ai-machine-learning",
     title: "AI AND MACHINE LEARNING",
-    headline: "AI development that earns its place in real workflows, not just the ones that look good in a boardroom.",
-    subheadline: "We implement AI where it creates measurable, operational value.",
+    headline:
+      "AI development that earns its place in real workflows, not just the ones that look good in a boardroom.",
+    subheadline:
+      "We implement AI where it creates measurable, operational value.",
     content: [
       "Most AI implementations fail. Not because the model is bad. They fail because nobody mapped the workflow the model has to live inside.",
       "AI that works in a demo and AI that works in production are two different things. The gap usually comes down to one thing: Nobody understood the systems it had to fit into.",
-      "We don't implement AI for the sake of it. We find where it creates real value in your workflows. We design around the systems it needs to work with. And we build for the edge cases that only show up in the real world."
+      "We don't implement AI for the sake of it. We find where it creates real value in your workflows. We design around the systems it needs to work with. And we build for the edge cases that only show up in the real world.",
     ],
     listTitle: "WHAT THIS LOOKS LIKE IN PRACTICE",
     listItems: [
       "AI integration into existing operational systems and workflows",
       "Machine learning models built and validated against real production data",
       "Responsible AI implementation aligned to ISO 42001 standards",
-      "Clear, measurable outcomes defined before a model goes anywhere near your environment"
+      "Clear, measurable outcomes defined before a model goes anywhere near your environment",
     ],
     ctaText: "SEE HOW WE IMPLEMENT AI",
     ctaLink: "#",
-     image: "images/backgrounds/cards/AvoMachineLearning.webp" 
+    image: "/images/backgrounds/cards/AvoMachineLearning.webp",
   },
   {
     id: "system-integration",
     title: "SYSTEM INTEGRATION AND MODERNISATION",
-    headline: "Legacy infrastructure carrying years of decisions doesn't get replaced overnight.",
-    subheadline: "We modernise it in a way that respects what's already working, and what your operations depend on.",
+    headline:
+      "Legacy infrastructure carrying years of decisions doesn't get replaced overnight.",
+    subheadline:
+      "We modernise it in a way that respects what's already working, and what your operations depend on.",
     content: [
       "You already know what needs to change. You can't afford to break what's holding everything together. That's exactly where we work.",
       "Legacy systems aren't failures. They're evidence of years of decisions and integrations. Your business has grown around them. The problem isn't the legacy system. It's the assumption that you have to choose between keeping it and moving forward.",
-      "We map how your systems actually connect before we touch anything. We identify what we can modernise. We identify what needs no need to integrate. And we identify what needs to stay exactly as it is. Then we build a path forward that doesn't put your operations at risk."
+      "We map how your systems actually connect before we touch anything. We identify what we can modernise. We identify what needs no need to integrate. And we identify what needs to stay exactly as it is. Then we build a path forward that doesn't put your operations at risk.",
     ],
     listTitle: "WHAT THIS LOOKS LIKE IN PRACTICE",
     listItems: [
       "Legacy system integration with modern platforms and APIs",
       "Phased modernisation that keeps operations running throughout",
       "System audits that identify risk before change begins",
-      "Architecture that connects old and new without forcing a full replacement"
+      "Architecture that connects old and new without forcing a full replacement",
     ],
     ctaText: "TALK TO US ABOUT YOUR SYSTEMS",
     ctaLink: "#",
-  image: "images/backgrounds/cards/AvoMachineLearning.webp" 
+    image: "/images/backgrounds/cards/AvoMachineLearning.webp",
   },
   {
     id: "product-development",
     title: "PRODUCT DEVELOPMENT",
     headline: "From post-MVP chaos to production-ready software.",
-    subheadline: "We turn promising prototypes into systems that hold up under real users, real scale, and real pressure.",
+    subheadline:
+      "We turn promising prototypes into systems that hold up under real users, real scale, and real pressure.",
     content: [
       "The prototype worked. The demo went well. Now it needs to survive real users, real scale, and the edge cases that only show up when something goes live.",
       "Most post-MVP products carry technical debt. Architecture decisions made under time pressure. Integrations held together by good intentions. That's not a criticism, it's what happens when speed is the priority.",
-      "We take what you've built. We understand what it needs to become. Then we close the gap between the two, without burning down what's already working. The result is a product that can scale, integrate, and hold up. Without starting over."
+      "We take what you've built. We understand what it needs to become. Then we close the gap between the two, without burning down what's already working. The result is a product that can scale, integrate, and hold up. Without starting over.",
     ],
     listTitle: "WHAT THIS LOOKS LIKE IN PRACTICE",
     listItems: [
       "Post-MVP architecture review and remediation",
       "Scalability planning and infrastructure hardening",
       "Integration with third-party systems and enterprise environments",
-      "Ongoing development and support beyond initial launch"
+      "Ongoing development and support beyond initial launch",
     ],
     ctaText: "TALK TO US ABOUT YOUR PRODUCT",
     ctaLink: "#",
- image: "images/backgrounds/cards/AvoMachineLearning.webp" 
-  }
+    image: "/images/backgrounds/cards/AvoMachineLearning.webp",
+  },
 ];
 
 const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
@@ -96,8 +102,11 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
   <Container class="panel-inner-container">
     <div class="panels-stack">
       {sections.map((section, index) => (
-        <div class="panel-content" data-index={index} id={`service-panel-${index}`}>
-          
+        <div
+          class="panel-content"
+          data-index={index}
+          id={`service-panel-${index}`}
+        >
           <div class="panel-main-content">
             <div class="panel-header">
               <h3 class="section-title">{section.title}</h3>
@@ -105,39 +114,62 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
               <p class="subheadline">{section.subheadline}</p>
             </div>
 
-<Columns layout="50-50" gap="var(--space-22)" align="stretch" class="panel-columns">
+            <Columns
+              layout="50-50"
+              gap="var(--space-22)"
+              align="stretch"
+              class="panel-columns"
+            >
               <div class="panel-left">
-                <img src={section.image} alt={section.title} class="panel-image" loading={index === 0 ? "eager" : "lazy"} />
+                <img
+                  src={section.image}
+                  alt={section.title}
+                  class="panel-image"
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
               </div>
-              
+
               <div class="panel-right">
                 <div class="content-text-area">
                   <div class="paragraphs">
-                    {section.content.map(paragraph => (
+                    {section.content.map((paragraph) => (
                       <p class="body-text">{paragraph}</p>
                     ))}
                   </div>
-                  
+
                   <div class="list-section">
                     <h4 class="list-title">{section.listTitle}</h4>
                     <ul class="practice-list">
-                      {section.listItems.map(item => (
+                      {section.listItems.map((item) => (
                         <li>{item}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
-                
+
                 <div class="cta-wrapper">
-                  <a href={section.ctaLink} class="text-link">
-                    {section.ctaText}
-                  </a>
-                  <a href={section.ctaLink} class="arrow-icon" aria-label={section.ctaText}>↗</a>
+                  <div class="cta-wrapper">
+                    <a
+                      href="#"
+                      class="text-link"
+                      data-panel-open="contact-panel"
+                    >
+                      {section.ctaText}
+                    </a>
+
+                    <a
+                      href="#"
+                      class="arrow-icon"
+                      aria-label={section.ctaText}
+                      data-panel-open="contact-panel"
+                    >
+                      ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </Columns>
           </div>
-
         </div>
       ))}
     </div>
@@ -147,13 +179,16 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     <Container>
       <div class="practice-menu-global">
         <div class="badges-scroll">
-          
           <div class="active-group">
-            <button class="menu-badge badge--active" id="active-badge-btn" data-target="0">
+            <button
+              class="menu-badge badge--active"
+              id="active-badge-btn"
+              data-target="0"
+            >
               {sections[0].title}
             </button>
           </div>
-          
+
           <div class="inactive-group" id="inactive-badges-container">
             {sections.slice(1).map((sec, i) => (
               <button class="menu-badge badge--inactive" data-target={i + 1}>
@@ -161,7 +196,6 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
               </button>
             ))}
           </div>
-
         </div>
       </div>
     </Container>
@@ -200,24 +234,23 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     max-width: 65.0625rem;
     padding-bottom: 3rem;
   }
-  
+
   .section-title {
     font-size: var(--font-size-24);
     font-weight: var(--font-weight-600);
     color: var(--navy);
-    padding-bottom:1.5rem;
+    padding-bottom: 1.5rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-  
+
   .headline {
     font-size: var(--font-size-36);
     font-weight: var(--font-weight-400);
     color: var(--navy);
     line-height: 1.15;
-
   }
-  
+
   .subheadline {
     font-size: var(--font-size-36);
     font-weight: var(--font-weight-regular);
@@ -227,42 +260,41 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
   }
 
   .panel-left {
-    background-color: var(--grey-100); 
-    border-radius: var(--border-radius-med); 
+    background-color: var(--grey-100);
+    border-radius: var(--border-radius-med);
     width: 100%;
     min-height: 400px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden; 
+    overflow: hidden;
   }
-  
+
   .panel-image {
     width: 100%;
-    max-width: 17rem; 
+    max-width: 17rem;
     height: auto;
-    max-height: 80%; 
-    object-fit: contain; 
+    max-height: 80%;
+    object-fit: contain;
   }
 
   .panel-right {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-     padding-top: var(--space-32); 
-    padding-left: var(--space-32); 
-    padding-bottom: var(--space-32); 
-    padding-right: var(--space-42); 
+    padding-top: var(--space-32);
+    padding-left: var(--space-32);
+    padding-bottom: var(--space-32);
+    padding-right: var(--space-42);
   }
 
   .content-text-area {
     display: flex;
     flex-direction: column;
-    
   }
 
   .paragraphs {
-    padding-bottom: var(--space-32); 
+    padding-bottom: var(--space-32);
   }
 
   .body-text {
@@ -274,9 +306,9 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
   .body-text:last-child {
     margin-bottom: 0;
   }
-  
+
   .list-section {
-    margin-top: 1.5rem; 
+    margin-top: 1.5rem;
   }
 
   .list-title {
@@ -287,7 +319,7 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     letter-spacing: 0.05em;
     margin-bottom: var(--space-12);
   }
-  
+
   .practice-list {
     list-style: none;
     padding: 0;
@@ -299,13 +331,13 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     color: var(--navy);
     background-color: var(--grey-100);
     padding: var(--space-8) var(--space-12);
-    margin-bottom: var(--space-8); 
+    margin-bottom: var(--space-8);
     border-radius: var(--border-radius-xsmall);
     position: relative;
     padding-left: var(--space-24);
   }
   .practice-list li::before {
-    content: "▪"; 
+    content: "▪";
     position: absolute;
     left: var(--space-12);
     color: var(--navy);
@@ -348,10 +380,10 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     position: sticky;
     bottom: 0;
     z-index: 20;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px); 
-    border-top: 1px solid rgba(0, 0, 0, 0.08); 
-    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.08); 
+    /* backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.08); */
   }
 
   .practice-menu-global {
@@ -359,14 +391,14 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     padding-bottom: var(--space-24);
     width: 100%;
   }
-  
+
   .badges-scroll {
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: center;
     gap: var(--space-12);
     overflow-x: auto;
-    scrollbar-width: none; 
+    scrollbar-width: none;
   }
   .badges-scroll::-webkit-scrollbar {
     display: none;
@@ -376,36 +408,37 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     display: flex;
     background-color: transparent;
     border: 1px solid var(--grey-300);
-    border-radius: 999px; 
-    padding: var(--space-4); 
+    border-radius: 999px;
+    padding: var(--space-4);
     align-items: center;
     box-sizing: border-box;
   }
-  
+
   .inactive-group {
     display: flex;
     background-color: var(--grey-200);
     border: 1px solid transparent;
-    border-radius: 999px; 
-    padding: var(--space-4); 
+    border-radius: 999px;
+    padding: var(--space-4);
     align-items: center;
-    gap: var(--space-12); 
+    gap: var(--space-12);
     box-sizing: border-box;
   }
-  
+
   :global(.menu-badge) {
     white-space: nowrap;
-    padding: var(--space-12) var(--space-24); 
+    padding: var(--space-12) var(--space-24);
     font-size: var(--font-size-12);
     font-weight: var(--font-weight-medium);
     color: var(--navy);
     border: none;
     cursor: pointer;
     background: transparent;
-    border-radius: 999px; 
+    border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    transition: background-color var(--transition-duration-fast) var(--transition-easing);
+    transition: background-color var(--transition-duration-fast)
+      var(--transition-easing);
     font-family: inherit;
     line-height: 1.2;
     display: inline-flex;
@@ -413,9 +446,9 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     justify-content: center;
     box-sizing: border-box;
   }
-  
+
   :global(.badge--inactive:hover) {
-    background-color: rgba(0, 0, 0, 0.05); 
+    background-color: rgba(0, 0, 0, 0.05);
   }
 
   :global(.badge--active) {
@@ -423,8 +456,15 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
   }
 
   @media screen and (max-width: 800px) {
-    .panel-left { height: 300px; min-height: auto; } 
-    .panel-right { padding-right: 0; padding-left: 0; margin-top: 1.5rem; } 
+    .panel-left {
+      height: 300px;
+      min-height: auto;
+    }
+    .panel-right {
+      padding-right: 0;
+      padding-left: 0;
+      margin-top: 1.5rem;
+    }
   }
 
   @media screen and (max-width: 1024px) {
@@ -438,7 +478,7 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     .subheadline {
       font-size: var(--font-size-30) !important;
     }
-    
+
     .section-title {
       font-size: var(--font-size-18) !important;
     }
@@ -447,12 +487,15 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
 
 <script define:vars={{ sectionsData }}>
   function setupNaturalScrollMenu() {
-    const panels = Array.from(document.querySelectorAll('.panel-content'));
-    const globalMenu = document.querySelector('.sticky-menu-wrapper');
-    const activeBtn = document.getElementById('active-badge-btn');
-    const inactiveContainer = document.getElementById('inactive-badges-container');
+    const panels = Array.from(document.querySelectorAll(".panel-content"));
+    const globalMenu = document.querySelector(".sticky-menu-wrapper");
+    const activeBtn = document.getElementById("active-badge-btn");
+    const inactiveContainer = document.getElementById(
+      "inactive-badges-container",
+    );
 
-    if (!panels.length || !globalMenu || !activeBtn || !inactiveContainer) return;
+    if (!panels.length || !globalMenu || !activeBtn || !inactiveContainer)
+      return;
 
     if (window.__servicesScrollCleanup) {
       window.__servicesScrollCleanup();
@@ -468,14 +511,14 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
       currentIndex = index;
 
       activeBtn.textContent = sectionsData[index].title;
-      activeBtn.setAttribute('data-target', String(index));
+      activeBtn.setAttribute("data-target", String(index));
 
-      inactiveContainer.innerHTML = '';
+      inactiveContainer.innerHTML = "";
       sectionsData.forEach((sec) => {
         if (sec.index !== index) {
-          const btn = document.createElement('button');
-          btn.className = 'menu-badge badge--inactive';
-          btn.setAttribute('data-target', String(sec.index));
+          const btn = document.createElement("button");
+          btn.className = "menu-badge badge--inactive";
+          btn.setAttribute("data-target", String(sec.index));
           btn.textContent = sec.title;
           inactiveContainer.appendChild(btn);
         }
@@ -499,7 +542,11 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
         window.innerHeight + Math.ceil(window.scrollY) >=
         document.documentElement.scrollHeight - 2;
 
-      if (atPageBottom && lastRect.top < window.innerHeight && lastRect.bottom > 0) {
+      if (
+        atPageBottom &&
+        lastRect.top < window.innerHeight &&
+        lastRect.bottom > 0
+      ) {
         activeIndex = panels.length - 1;
       }
 
@@ -514,27 +561,35 @@ const sectionsData = sections.map((s, index) => ({ title: s.title, index }));
     }
 
     globalMenu.addEventListener(
-      'click',
+      "click",
       (e) => {
-        const badge = e.target.closest('.menu-badge');
+        const badge = e.target.closest(".menu-badge");
         if (!badge) return;
-        const targetIndex = Number(badge.getAttribute('data-target'));
-        const targetPanel = document.querySelector(`.panel-content[data-index="${targetIndex}"]`);
+        const targetIndex = Number(badge.getAttribute("data-target"));
+        const targetPanel = document.querySelector(
+          `.panel-content[data-index="${targetIndex}"]`,
+        );
         if (targetPanel) {
           renderMenu(targetIndex);
-          targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          targetPanel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       },
-      { signal }
+      { signal },
     );
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true, signal });
-    window.addEventListener('resize', onScrollOrResize, { passive: true, signal });
+    window.addEventListener("scroll", onScrollOrResize, {
+      passive: true,
+      signal,
+    });
+    window.addEventListener("resize", onScrollOrResize, {
+      passive: true,
+      signal,
+    });
 
     window.__servicesScrollCleanup = () => controller.abort();
     updateActiveSection();
   }
 
   setupNaturalScrollMenu();
-  document.addEventListener('astro:after-swap', setupNaturalScrollMenu);
+  document.addEventListener("astro:after-swap", setupNaturalScrollMenu);
 </script>

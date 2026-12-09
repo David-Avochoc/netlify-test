@@ -20,7 +20,7 @@ const services = [
     description:
       "AI that earns its place in real workflows, not only boardroom demos. We use AI where it can prove its value. Not where it only looks impressive.",
     ctaLabel: "See AI services",
-    panelOpen: "contact-panel",
+    href: "/services",
   },
   {
     image: "/images/backgrounds/cards/AvoSystemIntegration.webp",
@@ -29,7 +29,7 @@ const services = [
     description:
       "Legacy infrastructure carrying years of decisions doesn't get replaced overnight. We modernise in a way that respects what's already working.",
     ctaLabel: "See our work",
-    href: "/services/system-integration",
+    href: "/services",
   },
   {
     image: "/images/backgrounds/cards/AvoProductDev.webp",
@@ -38,13 +38,13 @@ const services = [
     description:
       "From post-MVP chaos to production-ready software. We turn prototypes into systems that last. Built for real users, real scale, real pressure.",
     ctaLabel: "How we work",
-    href: "/services/product-development",
+    href: "/services",
   },
 ];
 ---
 
 <section class="what-we-build-section" data-what-we-build>
-    <Container>
+  <Container>
     <div class="what-we-build-section__intro">
       <SectionTitle
         title="What We Build"
@@ -79,7 +79,7 @@ const services = [
       ))}
     </nav>
 
-    <div class="what-we-build-section__viewport" data-service-viewport >
+    <div class="what-we-build-section__viewport" data-service-viewport>
       <div class="what-we-build-section__track" data-service-track>
         {services.map((service, index) => (
           <article
@@ -105,41 +105,39 @@ const services = [
         ))}
       </div>
     </div>
-</Container>
+  </Container>
 </section>
-
-
 
 <style>
   .what-we-build-section {
     padding-block: var(--space-80);
   }
-.what-we-build-section__intro,
-.what-we-build-section__pills {
+  .what-we-build-section__intro,
+  .what-we-build-section__pills {
     padding-inline: var(--section-padding-x);
-}
-:global(.section-title.what-we-build__title) {
+  }
+  :global(.section-title.what-we-build__title) {
     margin-bottom: var(--space-24);
-}
-.what-we-build-section__intro,
-.what-we-build-section__pills {
+  }
+  .what-we-build-section__intro,
+  .what-we-build-section__pills {
     margin-bottom: var(--space-48);
-}
-.what-we-build-body {
+  }
+  .what-we-build-body {
     font-size: var(--font-size-36);
     font-weight: var(--font-weight-regular);
     line-height: 1.2;
     max-width: 56rem;
-}
-.what-we-build-body .light-txt {
+  }
+  .what-we-build-body .light-txt {
     color: var(--grey-500);
-}
-.what-we-build-section__pills {
+  }
+  .what-we-build-section__pills {
     display: flex;
     align-items: center;
     gap: var(--space-8);
-}
-.what-we-build-section__pill {
+  }
+  .what-we-build-section__pill {
     padding-block: var(--space-8);
     padding-inline: var(--space-24);
     border: 1px solid var(--grey-400);
@@ -148,66 +146,66 @@ const services = [
     color: var(--grey-400);
     cursor: pointer;
     transition:
-        color var(--transition-duration-fast) var(--transition-easing),
-        background-color var(--transition-duration-fast) var(--transition-easing),
-        border-color var(--transition-duration-fast) var(--transition-easing);
-}
-.what-we-build-section__pill.is-active {
+      color var(--transition-duration-fast) var(--transition-easing),
+      background-color var(--transition-duration-fast) var(--transition-easing),
+      border-color var(--transition-duration-fast) var(--transition-easing);
+  }
+  .what-we-build-section__pill.is-active {
     color: var(--navy);
     background: var(--grey-300);
     border-color: var(--grey-300);
-}
-.what-we-build-section__viewport {
+  }
+  .what-we-build-section__viewport {
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
     cursor: grab;
     touch-action: pan-y;
-}
-.what-we-build-section__viewport::-webkit-scrollbar {
-  display: none;
-}
-.what-we-build-section__viewport.is-dragging {
-  cursor: grabbing;
-  scroll-behavior: auto;
-}
-.what-we-build-section__track {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-22);
-  width: max-content;
-  min-width: 100%;
-}
-.what-we-build-section__track::before {
-  content: "";
-  flex: 0 0 var(--space-44);
-}
-.what-we-build-section__track::after {
-  content: "";
-  flex: 0 0 var(--service-trailing-space, 0px);
-}
-.what-we-build-section__card {
+  }
+  .what-we-build-section__viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .what-we-build-section__viewport.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+  }
+  .what-we-build-section__track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-22);
+    width: max-content;
+    min-width: 100%;
+  }
+  .what-we-build-section__track::before {
+    content: "";
+    flex: 0 0 var(--space-44);
+  }
+  .what-we-build-section__track::after {
+    content: "";
+    flex: 0 0 var(--service-trailing-space, 0px);
+  }
+  .what-we-build-section__card {
     max-width: 40.312rem;
-    min-height: 43.75rem;;
+    min-height: 43.75rem;
     border-radius: var(--space-12);
     border: 1px solid var(--grey-200);
-}
-.what-we-build-section__card :global(.large-cta-card__image-wrapper) {
+  }
+  .what-we-build-section__card :global(.large-cta-card__image-wrapper) {
     background: var(--grey-100);
     padding: 2.812rem;
     border-radius: var(--border-radius-med) var(--border-radius-med) 0 0;
-}
-.what-we-build-section__card :global(.large-cta-card__image-wrapper img) {
-    object-fit: scale-down;  
   }
-.what-we-build-section :global(.large-cta-card) {
-  background-color: var(--grey-50);
-  gap: var(--space-48);
-}
-.what-we-build-section :global(.large-cta-card__divider) {
+  .what-we-build-section__card :global(.large-cta-card__image-wrapper img) {
+    object-fit: scale-down;
+  }
+  .what-we-build-section :global(.large-cta-card) {
+    background-color: var(--grey-50);
+    gap: var(--space-48);
+  }
+  .what-we-build-section :global(.large-cta-card__divider) {
     margin-top: auto;
-}
-@media (max-width: 799px) {
+  }
+  @media (max-width: 799px) {
     .what-we-build-section__intro {
       padding-inline: var(--space-16);
       margin-bottom: var(--space-24);
@@ -219,7 +217,7 @@ const services = [
 
     .what-we-build-section__pills,
     .what-we-build-section__track::before {
-      display: none;;
+      display: none;
     }
 
     .what-we-build-section__viewport {
@@ -265,20 +263,14 @@ const services = [
         "[data-service-viewport]",
       );
 
-      const track = section.querySelector<HTMLElement>(
-        "[data-service-track]",
-      );
+      const track = section.querySelector<HTMLElement>("[data-service-track]");
 
       const pills = Array.from(
-        section.querySelectorAll<HTMLButtonElement>(
-          "[data-service-pill]",
-        ),
+        section.querySelectorAll<HTMLButtonElement>("[data-service-pill]"),
       );
 
       const cards = Array.from(
-        section.querySelectorAll<HTMLElement>(
-          "[data-service-card]",
-        ),
+        section.querySelectorAll<HTMLElement>("[data-service-card]"),
       );
 
       if (!viewport || !track || !pills.length || !cards.length) return;
@@ -383,14 +375,14 @@ const services = [
           return;
         }
 
-         if (index === 0) {
-    viewport.scrollTo({
-      left: 0,
-      behavior,
-    });
+        if (index === 0) {
+          viewport.scrollTo({
+            left: 0,
+            behavior,
+          });
 
-    return;
-  }
+          return;
+        }
 
         const target =
           viewport.scrollLeft +
@@ -412,11 +404,7 @@ const services = [
       });
 
       viewport.addEventListener("pointerdown", (event: PointerEvent) => {
-        if (
-          !desktopQuery.matches ||
-          event.button !== 0 ||
-          !event.isPrimary
-        ) {
+        if (!desktopQuery.matches || event.button !== 0 || !event.isPrimary) {
           return;
         }
 
@@ -546,5 +534,3 @@ const services = [
       updateActive();
     });
 </script>
-
-

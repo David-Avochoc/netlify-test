@@ -3,6 +3,7 @@ interface Props {
   href?: string;
   text: string;
   type?: "button" | "submit" | "reset";
+  target?: "_self" | "_blank";
   background?: string;
   textColor?: string;
   class?: string;
@@ -17,6 +18,7 @@ const {
   textColor = "var(--white)",
   class: className = "",
   panelOpen,
+  target = "_self",
 } = Astro.props;
 
 const Tag = href ? "a" : "button";
@@ -24,6 +26,8 @@ const Tag = href ? "a" : "button";
 
 <Tag
   href={href}
+  target={href ? target : undefined}
+  rel={href && target === "_blank" ? "noopener noreferrer" : undefined}
   type={!href ? type : undefined}
   data-panel-open={panelOpen}
   class:list={["call-btn", className]}
@@ -33,9 +37,7 @@ const Tag = href ? "a" : "button";
     {text}
   </span>
 
-  <span class="call-btn__label">
-    {text}
-  </span>
+  <span class="call-btn__label">{text}</span>
 
   <span class="call-btn__arrow" aria-hidden="true">
     <img src="/icons/calendar_icon.svg" alt="" />
@@ -127,12 +129,14 @@ const Tag = href ? "a" : "button";
   .call-btn__arrow.is-returning {
     z-index: 3;
   }
- @media only screen and (max-width: 799px) {
- .call-btn {
-    --button-height: calc(var(--font-size-20) + (2 * var(--std-btn-padding-y)));
-    height: var(--button-height);
+  @media only screen and (max-width: 799px) {
+    .call-btn {
+      --button-height: calc(
+        var(--font-size-20) + (2 * var(--std-btn-padding-y))
+      );
+      height: var(--button-height);
+    }
   }
-}
 </style>
 
 <script>

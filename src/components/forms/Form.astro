@@ -43,6 +43,7 @@ interface FormField {
 }
 
 interface Props {
+  formId: string;
   fields?: FormField[];
   title?: string;
   description?: string;
@@ -53,6 +54,7 @@ interface Props {
 }
 
 const {
+  formId,
   fields = [],
   title = "",
   description = "",
@@ -63,66 +65,79 @@ const {
 } = Astro.props as Props;
 ---
 
-<form class:list={["form", `form--${layout}`, className]} data-preview-form>
+<form
+  class:list={["form", `form--${layout}`, className]}
+  data-preview-form
+  method="post"
+  action="/api/send-form.php"
+>
+  <input type="hidden" name="formId" value={formId} />
+
+  <!-- Honeypot: hidden from humans, bots tend to fill it -->
+  <div style="position:absolute;left:-9999px" aria-hidden="true">
+    <label>
+      Leave this empty
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
   {title && <h2 class="form__title">{title}</h2>}
 
   {description && <p class="form__description">{description}</p>}
 
   <div class="form__fields">
-    {
-      fields.map((field) => (
-        <div
-          class:list={["form__field", `form__field--${field.width ?? "full"}`]}
-        >
-          <div class="form__control-wrap">
-            {field.type === "textarea" ? (
-              <textarea
-                id={field.name}
-                name={field.name}
-                placeholder={field.placeholder ?? ""}
-                required={field.required ?? false}
-                rows={field.rows ?? 4}
-                class="form__control form__textarea"
-              />
-            ) : field.type === "select" ? (
-              <>
-                <label class="form__label" for={field.name}>
-                  {field.label}
-                  {field.required && <span aria-hidden="true"> *</span>}
-                </label>
-
-                <select
-                  id={field.name}
-                  name={field.name}
-                  required={field.required ?? false}
-                  class="form__control"
-                >
-                  {field.options?.map((option) => (
-                    <option value={option.value}>{option.label}</option>
-                  ))}
-                </select>
-              </>
-            ) : (
-              <input
-                id={field.name}
-                name={field.name}
-                type={field.type ?? "text"}
-                placeholder={field.placeholder ?? ""}
-                required={field.required ?? false}
-                class="form__control"
-              />
-            )}
-
-            {field.type !== "select" && (
+    {fields.map((field) => (
+      <div
+        class:list={["form__field", `form__field--${field.width ?? "full"}`]}
+      >
+        <div class="form__control-wrap">
+          {field.type === "textarea" ? (
+            <textarea
+              id={field.name}
+              name={field.name}
+              placeholder={field.placeholder ?? ""}
+              required={field.required ?? false}
+              rows={field.rows ?? 4}
+              class="form__control form__textarea"
+            />
+          ) : field.type === "select" ? (
+            <>
               <label class="form__label" for={field.name}>
                 {field.label}
                 {field.required && <span aria-hidden="true"> *</span>}
               </label>
-            )}
-          </div>
+
+              <select
+                id={field.name}
+                name={field.name}
+                required={field.required ?? false}
+                class="form__control"
+              >
+                {field.options?.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </>
+          ) : (
+            <input
+              id={field.name}
+              name={field.name}
+              type={field.type ?? "text"}
+              placeholder={field.placeholder ?? ""}
+              required={field.required ?? false}
+              class="form__control"
+            />
+          )}
+
+          {field.type !== "select" && (
+            <label class="form__label" for={field.name}>
+              {field.label}
+              {field.required && <span aria-hidden="true"> *</span>}
+            </label>
+          )}
         </div>
-      ))
-    }
+      </div>
+    ))}
   </div>
 
   <PrimaryBtn type="submit" text={submitLabel} class="form__submit" />
@@ -131,6 +146,44 @@ const {
 
   <p class="form__status" data-form-status role="status" hidden></p>
 </form>
+
+<script>
+  document
+    .querySelectorAll<HTMLFormElement>("form[data-preview-form]")
+    .forEach((form) => {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const status = form.querySelector<HTMLElement>("[data-form-status]");
+        const submitBtn =
+          form.querySelector<HTMLButtonElement>('[type="submit"]');
+
+        submitBtn?.setAttribute("disabled", "");
+        if (status) {
+          status.hidden = false;
+          status.textContent = "Sending…";
+        }
+
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+          });
+          const result = await res.json();
+
+          if (status) {
+            status.textContent =
+              result.message ?? (res.ok ? "Sent!" : "Something went wrong.");
+          }
+          if (res.ok) form.reset();
+        } catch {
+          if (status) status.textContent = "Network error. Please try again.";
+        } finally {
+          submitBtn?.removeAttribute("disabled");
+        }
+      });
+    });
+</script>
 
 <style>
   .form {
@@ -246,8 +299,12 @@ const {
     color: var(--grey-500);
     margin-top: var(--space-8);
   }
-:global(.primary-btn.form__submit) {
-  --button-background: var(--white) !important;
-  --button-text-color: var(--navy) !important;
-}
+  :global(.primary-btn.form__submit) {
+    --button-background: var(--white) !important;
+    --button-text-color: var(--navy) !important;
+  }
+  :global(.primary-btn.form__submit:disabled) {
+    opacity: 0.6;
+    cursor: wait;
+  }
 </style>

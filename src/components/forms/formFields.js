@@ -79,6 +79,15 @@ export const formFieldConfig = {
   width: "full",
 },
 
+  currentRole: {
+  name: "currentRole",
+  label: "Current Role",
+  type: "text",
+  placeholder: "What is your current role?",
+  required: false,
+  width: "full",
+},
+
 jobRoles: {
   name: "jobRoles",
   label: "Which roles are you interested in?",

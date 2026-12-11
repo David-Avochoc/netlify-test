@@ -27,6 +27,16 @@ const { title = "AvoChoc", description = "Progress Done Properly" } =
 
     <title>{title}</title>
     <meta name="description" content={description} />
+
+    <!-- Link preview image (Slack, LinkedIn, iMessage, WhatsApp, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AvoChoc" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://avochoc.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
 
   <body>
@@ -35,7 +45,7 @@ const { title = "AvoChoc", description = "Progress Done Properly" } =
       <slot />
     </main>
     <Footer />
-        <SlideInPanel id="contact-panel" title="Get in touch">
+    <SlideInPanel id="contact-panel" title="Get in touch">
       <SlideInPanelContact />
     </SlideInPanel>
   </body>

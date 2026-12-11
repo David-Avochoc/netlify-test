@@ -121,8 +121,8 @@ import TextScollCarousel from "@/components/ui/Carousels/TextScrollCarousel.astr
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 1.437rem;
-    height: 1.437rem;
+    width: 2rem;
+    height: 2rem;
     text-decoration: none;
   }
 
@@ -137,5 +137,15 @@ import TextScollCarousel from "@/components/ui/Carousels/TextScrollCarousel.astr
   .footer__content img {
     width: 100%;
     margin: 0 auto;
+  }
+
+  @media only screen and (max-width: 799px) {
+    .footer-columns-right__inner {
+      text-align: left;
+    }
+
+    .footer-columns-right__inner .avo-social {
+      justify-content: flex-start;
+    }
   }
 </style>

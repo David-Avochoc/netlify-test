@@ -184,4 +184,12 @@ import PrimaryBtn from "@/components/buttons/PrimaryBtn.astro";
   .lime-txt {
     color: var(--lime);
   }
+  @media only screen and (max-width: 799px) {
+    .ThePeople-cards-wrapper {
+      flex-wrap: wrap;
+    }
+    :global(.ThePeople-section_bottom-row-right .primary-btn) {
+      width: 100%;
+    }
+  }
 </style>

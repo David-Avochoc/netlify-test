@@ -20,7 +20,9 @@ const mobileNavItems = [...navItems, { label: "Contact", href: "/contact" }];
   </a>
 
   <nav class="nav-menu desktop-nav" aria-label="Main navigation">
-    {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    {navItems.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
   </nav>
 
   <a href="/contact" class="nav-action" aria-label="Contact us">
@@ -68,7 +70,9 @@ const mobileNavItems = [...navItems, { label: "Contact", href: "/contact" }];
 
   <!-- Mobile navigation uses the same links, with Contact added -->
   <nav class="mobile-menu-links" aria-label="Mobile navigation">
-    {mobileNavItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    {mobileNavItems.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
   </nav>
 
   <div class="mobile-menu-ctas">
@@ -367,6 +371,7 @@ const mobileNavItems = [...navItems, { label: "Contact", href: "/contact" }];
       flex-direction: column;
       align-items: flex-start;
       gap: var(--space-14);
+      margin-bottom: var(--space-16);
     }
 
     .mobile-menu-links a {

@@ -7,10 +7,19 @@ import Form from "@/components/forms/Form.astro";
 import { formFieldConfig } from "@/components/forms/formFields.js";
 
 const fields = [
-  { ...formFieldConfig.fullName, width: "half" as const },
+  { ...formFieldConfig.fullName, width: "full" as const },
   { ...formFieldConfig.email, width: "half" as const },
+  { ...formFieldConfig.phone, width: "half" as const },
   { ...formFieldConfig.company, width: "full" as const },
-  { ...formFieldConfig.message, width: "full" as const },
+  {
+    ...formFieldConfig.whereDidYouHearAboutUs,
+    width: "full" as const,
+  },
+  {
+    ...formFieldConfig.jobRoles,
+    width: "full" as const,
+  },
+  { ...formFieldConfig.transcript, width: "full" as const },
 ];
 ---
 
@@ -42,6 +51,7 @@ const fields = [
           <div class="glass-section contact-form-section">
             <h2>Tell us a little about you.</h2>
             <Form
+              formId="application"
               fields={fields}
               submitLabel="Submit"
               layout="grid"

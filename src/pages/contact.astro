@@ -47,10 +47,13 @@ const fields = [
                 <img src="/icons/Rectangle6.svg" />
               </span>
               <div class="CTA-section__new-project-content">
-                <p class="new-project-content__heading">New Project</p>
-                <p class="new-project-content__body">
-                  Something needs building, fixing, modernising or figuring out.
-                </p>
+                <a href="#avo-talk">
+                  <p class="new-project-content__heading">New Project</p>
+                  <p class="new-project-content__body">
+                    Something needs building, fixing, modernising or figuring
+                    out.
+                  </p>
+                </a>
               </div>
             </div>
             <div class="CTA-section__existing-client">
@@ -58,26 +61,30 @@ const fields = [
                 <img src="/icons/Rectangle6.svg" />
               </span>
               <div class="CTA-section__new-project-content">
-                <p class="new-project-content__heading">Existing Client</p>
-                <p class="new-project-content__body">
-                  Good to hear from you. Tell us what you need and we'll get the
-                  right person on it.
-                </p>
+                <a href="#contact-avo">
+                  <p class="new-project-content__heading">Existing Client</p>
+                  <p class="new-project-content__body">
+                    Good to hear from you. Tell us what you need and we'll get
+                    the right person on it.
+                  </p>
+                </a>
               </div>
             </div>
-            <div class="CTA-section__careers">
-              <span class="CTA-icon">
-                <img src="/icons/Rectangle6.svg" />
-              </span>
-              <div class="CTA-section__new-project-content">
-                <p class="new-project-content__heading">Careers</p>
-                <p class="new-project-content__body">
-                  Looking to become an Avo? Head this way.
-                </p>
+            <a href="/careers">
+              <div class="CTA-section__careers">
+                <span class="CTA-icon">
+                  <img src="/icons/Rectangle6.svg" />
+                </span>
+                <div class="CTA-section__new-project-content">
+                  <p class="new-project-content__heading">Careers</p>
+                  <p class="new-project-content__body">
+                    Looking to become an Avo? Head this way
+                  </p>
+                </div>
               </div>
-            </div>
+            </a>
           </div>
-          <div class="glass-section contact-form-section">
+          <div class="glass-section contact-form-section" id="contact-avo">
             <h2>Tell us a little about what you need.</h2>
             <Form
               formId="contact"
@@ -88,7 +95,7 @@ const fields = [
               class="contact-section__form"
             />
           </div>
-          <div class="avo-talk">
+          <div class="avo-talk" id="avo-talk">
             <div class="avo-talk__left">
               <h2>Rather talk it through first?</h2>
               <div class="avo-talk-inner">
@@ -160,7 +167,7 @@ const fields = [
           </div>
         </div>
         <PrimaryBtn
-          href="#"
+          href="#contact-avo"
           text="Ready When You Are"
           background="var(--navy)"
           textColor="var(--white)"
@@ -363,6 +370,9 @@ const fields = [
     .avo-contact {
       margin-top: var(--space-24);
       padding-block: var(--space-64);
+    }
+    :global(.form__fields) {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
     }
   }
 </style>

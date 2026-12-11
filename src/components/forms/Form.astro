@@ -24,7 +24,8 @@ type FormFieldType =
   | "reset"
   | "button"
   | "textarea"
-  | "select";
+  | "select"
+  | "multiselect";
 
 interface FormOption {
   label: string;
@@ -40,6 +41,7 @@ interface FormField {
   width?: "full" | "half";
   rows?: number;
   options?: FormOption[];
+  accept?: string;
 }
 
 interface Props {
@@ -70,6 +72,7 @@ const {
   data-preview-form
   method="post"
   action="/api/send-form.php"
+  enctype="multipart/form-data"
 >
   <input type="hidden" name="formId" value={formId} />
 
@@ -92,21 +95,63 @@ const {
       >
         <div class="form__control-wrap">
           {field.type === "textarea" ? (
-            <textarea
-              id={field.name}
-              name={field.name}
-              placeholder={field.placeholder ?? ""}
-              required={field.required ?? false}
-              rows={field.rows ?? 4}
-              class="form__control form__textarea"
-            />
-          ) : field.type === "select" ? (
             <>
+              <textarea
+                id={field.name}
+                name={field.name}
+                placeholder={field.placeholder ?? ""}
+                required={field.required ?? false}
+                rows={field.rows ?? 4}
+                class="form__control form__textarea"
+              />
+
               <label class="form__label" for={field.name}>
                 {field.label}
                 {field.required && <span aria-hidden="true"> *</span>}
               </label>
+            </>
+          ) : field.type === "multiselect" ? (
+            <fieldset class="form__multiselect">
+              <legend class="form__label form__label--multiselect">
+                {field.label}
+                {field.required && <span aria-hidden="true"> *</span>}
+              </legend>
 
+              <div class="form__multiselect-options">
+                {field.options?.map((option) => (
+                  <label class="form__multiselect-option">
+                    <input
+                      type="checkbox"
+                      name={`${field.name}[]`}
+                      value={option.value}
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : field.type === "file" ? (
+            <div class="form__file-field">
+              <label class="form__file-label" for={field.name}>
+                {field.label}
+                {field.required && <span aria-hidden="true"> *</span>}
+              </label>
+
+              <input
+                id={field.name}
+                name={field.name}
+                type="file"
+                accept={field.accept ?? ".pdf,application/pdf"}
+                required={field.required ?? false}
+                class="form__control form__control--file"
+              />
+
+              {field.placeholder && (
+                <p class="form__hint">{field.placeholder}</p>
+              )}
+            </div>
+          ) : field.type === "select" ? (
+            <>
               <select
                 id={field.name}
                 name={field.name}
@@ -117,23 +162,28 @@ const {
                   <option value={option.value}>{option.label}</option>
                 ))}
               </select>
+
+              <label class="form__label" for={field.name}>
+                {field.label}
+                {field.required && <span aria-hidden="true"> *</span>}
+              </label>
             </>
           ) : (
-            <input
-              id={field.name}
-              name={field.name}
-              type={field.type ?? "text"}
-              placeholder={field.placeholder ?? ""}
-              required={field.required ?? false}
-              class="form__control"
-            />
-          )}
+            <>
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type ?? "text"}
+                placeholder={field.placeholder ?? ""}
+                required={field.required ?? false}
+                class="form__control"
+              />
 
-          {field.type !== "select" && (
-            <label class="form__label" for={field.name}>
-              {field.label}
-              {field.required && <span aria-hidden="true"> *</span>}
-            </label>
+              <label class="form__label" for={field.name}>
+                {field.label}
+                {field.required && <span aria-hidden="true"> *</span>}
+              </label>
+            </>
           )}
         </div>
       </div>
@@ -151,6 +201,9 @@ const {
   document
     .querySelectorAll<HTMLFormElement>("form[data-preview-form]")
     .forEach((form) => {
+      if (form.dataset.formInitialized === "true") return;
+      form.dataset.formInitialized = "true";
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -159,6 +212,7 @@ const {
           form.querySelector<HTMLButtonElement>('[type="submit"]');
 
         submitBtn?.setAttribute("disabled", "");
+
         if (status) {
           status.hidden = false;
           status.textContent = "Sending…";
@@ -169,15 +223,21 @@ const {
             method: "POST",
             body: new FormData(form),
           });
+
           const result = await res.json();
 
           if (status) {
             status.textContent =
               result.message ?? (res.ok ? "Sent!" : "Something went wrong.");
           }
-          if (res.ok) form.reset();
+
+          if (res.ok) {
+            form.reset();
+          }
         } catch {
-          if (status) status.textContent = "Network error. Please try again.";
+          if (status) {
+            status.textContent = "Network error. Please try again.";
+          }
         } finally {
           submitBtn?.removeAttribute("disabled");
         }
@@ -198,6 +258,7 @@ const {
     --form-input-padding-y: var(--std-btn-padding-y);
     --form-label-placeholder-gap: var(--space-4);
     --form-input-radius: var(--border-radius-xsmall);
+
     width: 100%;
     color: var(--form-text);
   }
@@ -252,7 +313,8 @@ const {
     transition: color var(--transition-duration-standard)
       var(--transition-easing);
   }
-  .form__field:focus-within .form__label {
+
+  .form__field:focus-within > .form__control-wrap > .form__label {
     color: var(--form-label-active);
   }
 
@@ -295,16 +357,119 @@ const {
     line-height: 1.5;
   }
 
+  /* File upload */
+  .form__file-field {
+    width: 100%;
+  }
+
+  .form__file-label {
+    display: block;
+    margin-bottom: var(--space-12);
+    color: var(--form-label-color);
+    font-size: var(--font-size-12);
+    line-height: 1.4;
+  }
+
+  .form__control--file {
+    padding: var(--space-12);
+    min-height: 3.625rem;
+    cursor: pointer;
+  }
+
+  .form__control--file:focus {
+    border-color: var(--form-input-border);
+    background: var(--form-input-background);
+  }
+
+  .form__control--file::file-selector-button {
+    margin-right: var(--space-12);
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--navy);
+    border-radius: var(--form-input-radius);
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .form__control--file::file-selector-button:hover {
+    background: var(--lime);
+  }
+
+  /* Checkbox multiselect */
+  .form__multiselect {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .form__label--multiselect {
+    position: static;
+    display: block;
+    margin-bottom: var(--space-16);
+    padding: 0;
+    color: var(--form-label-color);
+    font-size: var(--font-size-12);
+    line-height: 1.4;
+  }
+
+  .form__multiselect-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-16);
+  }
+
+  .form__multiselect-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+    color: var(--form-text);
+    font-size: var(--font-size-14);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .form__multiselect-option input[type="checkbox"] {
+    flex: 0 0 1rem;
+    width: 1rem;
+    height: 1rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  .form__multiselect-option:focus-within {
+    outline: 1px solid var(--navy);
+    outline-offset: 3px;
+  }
+
+  .form__hint {
+    margin-top: var(--space-12);
+    font-size: var(--font-size-12);
+    line-height: 1.5;
+    color: var(--white);
+  }
+
   .form__note {
     color: var(--grey-500);
     margin-top: var(--space-8);
   }
+
   :global(.primary-btn.form__submit) {
     --button-background: var(--white) !important;
     --button-text-color: var(--navy) !important;
   }
+
   :global(.primary-btn.form__submit:disabled) {
     opacity: 0.6;
     cursor: wait;
+  }
+
+  @media screen and (max-width: 799px) {
+    .form__multiselect-options {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

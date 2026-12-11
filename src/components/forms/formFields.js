@@ -70,6 +70,45 @@ export const formFieldConfig = {
     width: "full",
   },
 
+  whereDidYouHearAboutUs: {
+  name: "whereDidYouHearAboutUs",
+  label: "Where did you hear about us?",
+  type: "text",
+  placeholder: "Tell us where you heard about us",
+  required: false,
+  width: "full",
+},
+
+jobRoles: {
+  name: "jobRoles",
+  label: "Which roles are you interested in?",
+  type: "multiselect",
+  placeholder: "Hold Ctrl (Windows) or Command (Mac) to select multiple roles.",
+  required: false,
+  width: "full",
+  options: [
+    { label: "Intern", value: "Intern" },
+    { label: "Software Engineer", value: "Software Engineer" },
+    { label: "Frontend Engineer", value: "Frontend Engineer" },
+    { label: "Backend Engineer", value: "Backend Engineer" },
+    { label: "Business Analyst", value: "Business Analyst" },
+    { label: "Quality Assurance Engineer", value: "Quality Assurance Engineer" },
+    { label: "User Experience Engineer", value: "User Experience Engineer" },
+    { label: "User Interface Designer", value: "User Interface Designer" },
+    { label: "Scrum Master", value: "Scrum Master" },
+    { label: "Project Manager", value: "Project Manager" },
+    { label: "Product Manager", value: "Product Manager" },
+    { label: "Technical Lead", value: "Technical Lead" },
+    { label: "Team Lead", value: "Team Lead" },
+    { label: "Solution Architect", value: "Solution Architect" },
+    { label: "Software Development Manager", value: "Software Development Manager" },
+    { label: "DevOps Engineer", value: "DevOps Engineer" },
+    { label: "Security Engineer", value: "Security Engineer" },
+    { label: "Machine Learning Engineer", value: "Machine Learning Engineer" },
+    { label: "Mobile Engineer", value: "Mobile Engineer" },
+  ],
+},
+
   phone: {
     name: "phone",
     label: "Phone",
@@ -88,6 +127,16 @@ export const formFieldConfig = {
     width: "full",
     rows: 4,
   },
+
+transcript: {
+  name: "transcript",
+  label: "Upload your academic transcript",
+  type: "file",
+  accept: ".pdf,application/pdf",
+  placeholder: "PDF format only.",
+  required: true,
+  width: "full",
+},
 };
 
 /** @type {FormField[]} */
